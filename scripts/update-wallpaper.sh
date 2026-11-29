@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 每日壁纸更新：取必应今日壁纸（1366x768），覆盖仓库根目录的 wallpaper.jpg
+# 每日壁纸更新：取必应今日壁纸原图（1920x1080），覆盖仓库根目录的 wallpaper.jpg
 # 与墨鱼 ddgksf2013.top 的 by.jpg 同一种做法：前端只引固定文件名，换图靠覆盖文件
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -12,8 +12,7 @@ if [ -z "$path" ]; then
   exit 1
 fi
 
-# 1366x768：清晰度与体积的折中（与 nav 一贯的取舍一致）
-path="${path/_1920x1080/_1366x768}"
+# 原图 1920x1080，不缩放（与墨鱼 by.jpg 一致，2026-11-30 用户拍板改原图）
 url="https://www.bing.com${path}"
 
 tmp="$(mktemp)"

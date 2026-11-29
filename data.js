@@ -468,8 +468,8 @@ const SECRET_DATA = "IABZFRoWHllBW1mS4euc3Pqe8+yT2tNZV1tZEhgUFVlBW1lHCA0cWw9GJ1l
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00", // 建站日期（侧边栏运行计时）
-  version: "1.0.1",
+  version: "1.0.2",
   github: "https://github.com/omzm/nav-html",
   email: "anchen770@gmail.com",
-  wallpaper: "wallpaper.jpg", // 本地文件：GitHub Actions 每天覆盖为必应今日壁纸（1366x768）
+  wallpaper: "wallpaper.jpg", // 本地文件：GitHub Actions 每天覆盖为必应今日壁纸原图（1920x1080）
 };

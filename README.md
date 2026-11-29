@@ -43,7 +43,7 @@
 与墨鱼的 `by.jpg` 同一种做法：前端只引用固定文件 `wallpaper.jpg`，换图靠覆盖文件。
 
 - `.github/workflows/wallpaper.yml` 每天北京时间 00:30（兜底 04:30）跑 `scripts/update-wallpaper.sh`
-- 脚本取必应今日壁纸 1366×768，校验后覆盖 `wallpaper.jpg`，有变化才自动提交，GitHub Pages 随之更新
+- 脚本取必应今日壁纸原图 1920×1080，校验后覆盖 `wallpaper.jpg`，有变化才自动提交，GitHub Pages 随之更新
 - 也可以在 Actions 页手动触发（workflow_dispatch）
 
 ## 版本
