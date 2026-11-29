@@ -119,46 +119,52 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .mobile-bar-brand img { width: 28px; height: 28px; border-radius: 8px; }
 
 /* ---------- 顶栏（壁纸） ---------- */
-.banner { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.banner { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); isolation: isolate; }
 .banner-bg {
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; z-index: -2;
   background: linear-gradient(135deg, #60a5fa, #4f46e5);
   background-size: cover; background-position: center;
   opacity: 0; transition: opacity 0.7s;
 }
 .banner-bg.loaded { opacity: 1; }
+/* 压暗蒙版（墨鱼同款）：上浅下深的黑色渐变，让白字和控件在任何壁纸上都稳 */
+.banner::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.42));
+}
 .banner-inner { position: relative; padding: 26px 16px 32px; display: flex; flex-direction: column; align-items: center; }
 .banner-menu-row { width: 100%; display: flex; justify-content: flex-end; margin-bottom: 6px; }
 .banner h1 { font-size: clamp(20px, 3vw, 30px); font-weight: 700; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.35); margin-bottom: 14px; }
-.search-wrap { position: relative; width: 100%; max-width: 448px; }
+.search-wrap { position: relative; width: 100%; max-width: 500px; }
 .search-wrap input {
-  width: 100%; padding: 9px 40px 9px 36px;
+  width: 100%; padding: 12px 44px 12px 45px;
   border: 0; border-radius: 999px;
-  background: var(--surface-80); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  color: var(--text); font-size: 16px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+  background: rgba(255, 255, 255, 0.95);
+  color: #333333; font-size: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
   transition: background-color 0.3s, box-shadow 0.3s;
 }
-.search-wrap input::placeholder { color: var(--text-4); }
-.search-wrap input:focus { outline: none; background: var(--surface-95); box-shadow: 0 10px 25px rgba(0,0,0,0.18), 0 0 0 2px rgba(255,255,255,0.5); }
-.search-icon { position: absolute; left: 11px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--text-4); pointer-events: none; }
-.search-clear { position: absolute; right: 10px; top: 50%; translate: 0 -50%; display: inline-flex; color: var(--text-4); padding: 2px; }
+.search-wrap input::placeholder { color: #9ca3af; }
+.search-wrap input:focus { outline: none; background: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.15), 0 0 0 2px rgba(255,255,255,0.55); }
+.search-icon { position: absolute; left: 15px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: #666666; pointer-events: none; }
+.search-clear { position: absolute; right: 12px; top: 50%; translate: 0 -50%; display: inline-flex; color: #666666; padding: 2px; }
 .search-clear svg { width: 16px; height: 16px; }
 .search-kbd {
   position: absolute; right: 12px; top: 50%; translate: 0 -50%;
-  padding: 2px 6px; border: 1px solid var(--border-strong); border-radius: 6px;
-  background: var(--surface-80); color: var(--text-3);
+  padding: 2px 6px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #f3f4f6; color: #6b7280;
   font-size: 10px; font-family: inherit; pointer-events: none;
 }
 @media (pointer: coarse), (max-width: 640px) { .search-kbd { display: none; } }
+/* 每日一言：改用墨鱼公告条的深色半透明底 + 白字，不再用浅色毛玻璃（雾蒙蒙看不清） */
 .quote-pill {
-  margin-top: 14px; max-width: 448px; width: 100%;
-  padding: 5px 14px; border-radius: 999px;
-  background: rgba(255,255,255,0.25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  color: #4b5563; font-size: 11.5px; text-align: center; line-height: 1.35;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-top: 12px; max-width: 500px; width: 100%;
+  min-height: 24px; padding: 4px 12px; border-radius: 12px;
+  background: rgba(0,0,0,0.2); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.92); font-size: 12px; text-align: center; line-height: 1.5;
+  display: flex; align-items: center; justify-content: center;
 }
-html[data-theme="dark"] .quote-pill { color: #d1d5db; background: rgba(31,41,55,0.35); }
 
 /* ---------- 内容 ---------- */
 .content { flex: 1; width: 100%; max-width: 1600px; margin: 0 auto; padding: 20px 14px 30px; }
