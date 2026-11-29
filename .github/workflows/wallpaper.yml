@@ -1,0 +1,37 @@
+name: 每日壁纸
+
+# 必应 zh-CN 每日壁纸在北京时间约 00:00 更新：
+# 主跑 00:30（UTC 16:30），兜底 04:30 再跑一次（脚本幂等，无变化不提交）
+on:
+  schedule:
+    - cron: '30 16 * * *'
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallpaper
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 取必应今日壁纸覆盖 wallpaper.jpg
+        run: bash scripts/update-wallpaper.sh
+
+      - name: 有变化才提交
+        run: |
+          if git diff --quiet -- wallpaper.jpg; then
+            echo "壁纸无变化，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wallpaper.jpg
+          git commit -m "chore: 每日壁纸更新 $(TZ=Asia/Shanghai date +%F)"
+          git push

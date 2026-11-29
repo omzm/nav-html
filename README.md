@@ -38,6 +38,14 @@
 - ❌ 提交收录
 - ✅ 保留：前台 UI、分类侧边栏、搜索、必应每日壁纸、每日一言（接口直连，失败用本地句子）、深色模式、运行计时、Ctrl/⌘+K 聚焦搜索
 
+## 每日壁纸怎么换的
+
+与墨鱼的 `by.jpg` 同一种做法：前端只引用固定文件 `wallpaper.jpg`，换图靠覆盖文件。
+
+- `.github/workflows/wallpaper.yml` 每天北京时间 00:30（兜底 04:30）跑 `scripts/update-wallpaper.sh`
+- 脚本取必应今日壁纸 1366×768，校验后覆盖 `wallpaper.jpg`，有变化才自动提交，GitHub Pages 随之更新
+- 也可以在 Actions 页手动触发（workflow_dispatch）
+
 ## 版本
 
 v1.0.0 · 版本号在 `data.js` 的 `SITE_CONFIG.version`，显示在侧边栏页脚。
