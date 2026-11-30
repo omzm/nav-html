@@ -1,4 +1,4 @@
-/* 收藏夹（纯 HTML/CSS/JS 版）—— 视觉与 nav-vue 前台保持一致 */
+/* 收藏夹（纯 HTML/CSS/JS，无框架无构建） */
 :root {
   color-scheme: light;
   --bg: #f9fafb;
@@ -129,7 +129,7 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
   opacity: 0; transition: opacity 0.7s;
 }
 .banner-bg.loaded { opacity: 1; }
-/* 压暗蒙版（墨鱼同款）：上浅下深的黑色渐变，让白字和控件在任何壁纸上都稳 */
+/* 压暗蒙版：上浅下深的黑色渐变，让白字和控件在任何壁纸上都稳 */
 .banner::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.42));
@@ -167,7 +167,7 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
 }
 @media (pointer: coarse), (max-width: 640px) { .search-kbd { display: none; } }
 @media (pointer: coarse) { .search-wrap input { font-size: 16px; } }
-/* 每日一言：改用墨鱼公告条的深色半透明底 + 白字，不再用浅色毛玻璃（雾蒙蒙看不清） */
+/* 每日一言：深色半透明底 + 白字（浅色毛玻璃在壁纸上会雾蒙蒙看不清） */
 .quote-pill {
   margin-top: 14px; max-width: 500px; width: 100%;
   min-height: 24px; padding: 4px 12px; border-radius: 999px;

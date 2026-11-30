@@ -30,7 +30,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
 }
 
-/* ---------- 私密分类解码（XOR 123 + Base64，与墨鱼同款，只是名字/描述也一起编码） ---------- */
+/* ---------- 私密分类解码（XOR 123 + Base64，名字/描述/链接一起编码；只是混淆，不是加密） ---------- */
 function decodeSecret() {
   const bin = atob(SECRET_DATA);
   const bytes = new Uint8Array(bin.length);

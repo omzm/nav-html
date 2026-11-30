@@ -14,7 +14,7 @@ if [ -z "$path" ]; then
   exit 1
 fi
 
-# 原图 1920x1080，不缩放（与墨鱼 by.jpg 一致，2026-11-30 用户拍板改原图）
+# 用 1920x1080 原图，不缩放
 url="https://www.bing.com${path}"
 
 tmp="$(mktemp)"
