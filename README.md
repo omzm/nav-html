@@ -49,4 +49,4 @@
 
 ## 版本
 
-版本号在 `data.js` 的 `SITE_CONFIG.version`，显示在侧边栏页脚（当前 v1.0.8）。
+版本号在 `data.js` 的 `SITE_CONFIG.version`，显示在侧边栏页脚（当前 v1.0.9）。
