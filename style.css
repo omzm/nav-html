@@ -145,7 +145,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .banner h1 { font-size: clamp(20px, 3vw, 30px); font-weight: 700; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.35); margin-bottom: 14px; }
 .search-wrap { position: relative; width: 100%; max-width: 500px; }
 .search-wrap input {
-  width: 100%; padding: 12px 44px 12px 45px;
+  width: 100%; padding: 10px 44px 10px 45px;
   border: 0; border-radius: 999px;
   background: rgba(255, 255, 255, 0.95);
   color: #333333; font-size: 15px;
@@ -166,7 +166,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 @media (pointer: coarse), (max-width: 640px) { .search-kbd { display: none; } }
 /* 每日一言：改用墨鱼公告条的深色半透明底 + 白字，不再用浅色毛玻璃（雾蒙蒙看不清） */
 .quote-pill {
-  margin-top: 12px; max-width: 500px; width: 100%;
+  margin-top: 14px; max-width: 500px; width: 100%;
   min-height: 24px; padding: 4px 12px; border-radius: 999px;
   background: rgba(0,0,0,0.2); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255,255,255,0.15);
