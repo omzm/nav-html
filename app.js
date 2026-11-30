@@ -26,6 +26,7 @@ let toastTimer;
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4"/></svg>',
   warn: '<svg viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5"/><path d="M12 16.4h.01"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="10.5" width="14.4" height="9.6" rx="2"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/><path d="M12 14.6v1.8"/></svg>',
 };
 function toast(msg, type = 'success') {
   const el = $('#toast');
@@ -188,7 +189,7 @@ function lock() {
   if (activeCat !== null && activeCat >= NAV_DATA.length) activeCat = null;
   $('#privateBanner').hidden = true;
   renderAll();
-  toast('隐私模式已关闭');
+  toast('隐私模式已关闭', 'lock');
 }
 
 const searchInput = $('#searchInput');
