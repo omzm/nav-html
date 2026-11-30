@@ -44,8 +44,16 @@ function currentCats() {
 }
 
 function iconHtml(icon) {
-  // 没用 currentColor 的 SVG 标成单色图标，供深色模式反相（见 style.css）
-  if (isSvg(icon)) return /currentColor/.test(icon) ? icon : icon.replace('<svg', '<svg data-mono');
+  if (isSvg(icon)) {
+    if (/currentColor/.test(icon)) return icon;
+    // 双色图标（含白色抠图细节，如邮箱接码）：保持原样，只标 data-mono 供深色模式反相
+    if (/#fff|#ffffff/i.test(icon)) return icon.replace('<svg', '<svg data-mono');
+    // 单色图标：写死的纯黑/深灰 fill 换成 currentColor，跟随文字颜色（侧边栏是灰、选中变蓝、深色变浅），不再一团黑；
+    // 完全没写 fill 的（默认纯黑）给 svg 根加 fill="currentColor" 让路径继承
+    let s = icon.replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"');
+    if (!/fill="/.test(s)) s = s.replace('<svg', '<svg fill="currentColor"');
+    return s;
+  }
   if (isEmojiIcon(icon)) return `<span class="emoji">${esc(icon)}</span>`;
   return '';
 }
