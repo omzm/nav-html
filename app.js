@@ -336,7 +336,7 @@ function loadWallpaper() {
 }
 
 /* ---------- 初始化 ---------- */
-document.title = `${SITE_CONFIG.title} - 一些常用的工具`;
+document.title = `${SITE_CONFIG.title} - 个人收藏的常用网站导航`;
 $('#versionText').textContent = `v${SITE_CONFIG.version}`;
 $('#year').textContent = String(new Date().getFullYear());
 $('#mailLink').href = `mailto:${SITE_CONFIG.email}`;
