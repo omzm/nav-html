@@ -22,9 +22,15 @@ function isEmojiIcon(s) {
 function domainOf(url) { try { return new URL(url).hostname; } catch { return ''; } }
 
 let toastTimer;
-function toast(msg) {
+/* 提示条图标（照墨鱼的配色：成功绿勾 #4ade80、提醒黄叹号 #facc15），手绘 SVG */
+const TOAST_ICONS = {
+  success: '<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5"/><path d="M12 16.4h.01"/></svg>',
+};
+function toast(msg, type = 'success') {
   const el = $('#toast');
-  el.textContent = msg;
+  el.innerHTML = (TOAST_ICONS[type] || TOAST_ICONS.success) + '<span></span>';
+  el.querySelector('span').textContent = msg;
   el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
@@ -166,8 +172,8 @@ function selectCategory(idx) {
 }
 
 function unlock() {
-  if (unlocked) { toast('隐私模式已处于开启状态'); return; }
-  try { privateCats = decodeSecret(); } catch { toast('隐私数据解码失败'); return; }
+  if (unlocked) { toast('隐私模式已处于开启状态', 'warn'); return; }
+  try { privateCats = decodeSecret(); } catch { toast('隐私数据解码失败', 'warn'); return; }
   unlocked = true;
   $('#privateBanner').hidden = false;
   renderAll();
