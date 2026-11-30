@@ -44,7 +44,8 @@ function currentCats() {
 }
 
 function iconHtml(icon) {
-  if (isSvg(icon)) return icon;
+  // 没用 currentColor 的 SVG 标成单色图标，供深色模式反相（见 style.css）
+  if (isSvg(icon)) return /currentColor/.test(icon) ? icon : icon.replace('<svg', '<svg data-mono');
   if (isEmojiIcon(icon)) return `<span class="emoji">${esc(icon)}</span>`;
   return '';
 }
@@ -69,6 +70,7 @@ function renderNav() {
   const mk = (label, icon, idx) => {
     const btn = document.createElement('button');
     btn.className = 'cat-item' + (activeCat === idx ? ' active' : '');
+    btn.dataset.idx = idx === null ? 'all' : String(idx);
     if (activeCat === idx) btn.setAttribute('aria-current', 'true');
     btn.innerHTML = `<span class="cat-icon">${icon}</span><span>${esc(label)}</span>`;
     btn.addEventListener('click', () => selectCategory(idx));
@@ -138,7 +140,13 @@ function selectCategory(idx) {
   activeCat = idx;
   // 搜索过滤中目标分类可能已被过滤掉（点了没反应），先清空搜索再定位
   if ($('#searchInput').value) { resetSearchUI(); renderSections(''); }
-  renderNav();
+  // 原地更新高亮（不重建按钮，键盘焦点不会丢）
+  const key = idx === null ? 'all' : String(idx);
+  document.querySelectorAll('#catNav .cat-item').forEach((b) => {
+    const on = b.dataset.idx === key;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
   closeSidebar();
   requestAnimationFrame(() => {
     if (idx === null) {
@@ -219,6 +227,11 @@ function closeSidebar() { $('#sidebar').classList.remove('open'); $('#overlay').
 document.querySelectorAll('[data-open-sidebar]').forEach((b) => b.addEventListener('click', openSidebar));
 $('#sidebarClose').addEventListener('click', closeSidebar);
 $('#overlay').addEventListener('click', closeSidebar);
+{
+  const mq = window.matchMedia('(min-width: 1024px)');
+  const onChange = (e) => { if (e.matches) closeSidebar(); };
+  if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+}
 
 /* ---------- 主题 ---------- */
 $('#themeToggle').addEventListener('click', () => {
@@ -286,7 +299,10 @@ function loadQuote() {
 function loadWallpaper() {
   const bg = $('#bannerBg');
   // 先试每日更新的 CDN 地址，失败退回仓库里的本地 wallpaper.jpg，再失败就用渐变底
-  const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);
+  // jsDelivr 对分支地址的缓存可能很久：带上日期参数（北京时间 01:00 换日，晚于 00:30 的更新），每天强制取新图
+  const day = Math.floor((Date.now() + 7 * 3600000) / 86400000);
+  const remote = SITE_CONFIG.wallpaper ? `${SITE_CONFIG.wallpaper}?d=${day}` : '';
+  const sources = [remote, SITE_CONFIG.wallpaperFallback].filter(Boolean);
   const tryNext = (i) => {
     if (i >= sources.length) { bg.classList.add('loaded'); return; }
     const img = new Image();

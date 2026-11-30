@@ -88,6 +88,8 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .cat-item .cat-icon { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.25s; }
 .cat-item:hover .cat-icon, .cat-item.active .cat-icon { transform: scale(1.1); }
 .cat-icon svg { width: 20px; height: 20px; }
+/* 单色图标（data.js 里写死黑/深灰或没写 fill）：深色模式反相，否则深底上看不见 */
+html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
 .cat-icon .emoji { font-size: 16px; }
 .sidebar-foot { padding: 12px; border-top: 1px solid var(--border); text-align: center; }
 .uptime { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
@@ -248,7 +250,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 
 /* ---------- 悬浮按钮 / 提示 ---------- */
 .fab {
-  position: fixed; right: 20px; z-index: 50;
+  position: fixed; right: 20px; z-index: 15; /* 低于抽屉遮罩(20)/侧边栏(30)，抽屉打开时不再浮在遮罩上 */
   width: 48px; height: 48px; border-radius: 50%;
   background: var(--surface); border: 1px solid var(--border);
   box-shadow: 0 4px 12px rgba(0,0,0,0.12);
@@ -263,7 +265,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 html[data-theme="light"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0); }
 html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0); }
 .fab-top { bottom: 28px; }
-.fab-top .ring { position: absolute; inset: 0; width: 48px; height: 48px; transform: rotate(-90deg); }
+.fab-top .ring { position: absolute; inset: -1px; width: 48px; height: 48px; transform: rotate(-90deg); } /* -1px 抵消 1px 边框，环才与按钮同心 */
 .ring circle { fill: none; stroke-width: 2.5; }
 .ring-bg { stroke: var(--border); }
 .ring-fg { stroke: var(--accent); stroke-linecap: round; }
