@@ -468,10 +468,10 @@ const SECRET_DATA = "IABZFRoWHllBWZLh65zc+p7z7JPa01lXWRIYFBVZQVlHCA0cWw9GJ1lKTEN
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00", // 建站日期（侧边栏运行计时）
-  version: "1.0.15",
+  version: "1.0.16",
   email: "anchen770@gmail.com",
-  // 每日壁纸：Cloudflare Pages Function（functions/wallpaper.js）实时代理必应今日原图（1920x1080），边缘缓存 1 小时；
-  // 失败（不在 Cloudflare Pages 上 / 必应不通）自动退回仓库里的本地 wallpaper.jpg
+  // 每日壁纸：Cloudflare Worker（worker/index.js）实时代理必应今日原图（1920x1080），边缘缓存 1 小时；
+  // 失败（不在 Cloudflare Workers 上 / 必应不通）自动退回仓库里的本地 wallpaper.jpg
   wallpaper: "/wallpaper",
   wallpaperFallback: "wallpaper.jpg",
 };

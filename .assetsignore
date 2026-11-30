@@ -1,0 +1,10 @@
+# 不作为站点静态文件上传（这些文件不会被公开访问）
+worker
+wrangler.jsonc
+.assetsignore
+.github
+.gitignore
+README.md
+.git
+node_modules
+.wrangler

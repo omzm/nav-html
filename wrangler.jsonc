@@ -1,0 +1,11 @@
+{
+  // name 必须和 Cloudflare 里这个 Worker 的名字完全一致（Workers & Pages 列表里能看到）
+  "name": "nav-html",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    // 仓库根目录就是站点根目录；不该公开的文件写在 .assetsignore 里
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}

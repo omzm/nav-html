@@ -1,5 +1,5 @@
-// Cloudflare Pages Function：GET /wallpaper → 必应今日壁纸（1920x1080 原图）
-// 部署在 Cloudflare Pages 时，仓库根目录的 functions/ 会被自动识别，不需要构建命令。
+// Cloudflare Worker（静态资源 + 一个接口）：GET /wallpaper → 必应今日壁纸（1920x1080 原图）
+// 站点文件由 Workers Static Assets 直接提供（见 wrangler.jsonc），只有没匹配到静态文件的请求才会进到这里。
 // 取图结果在 Cloudflare 边缘缓存一小时，浏览器也缓存一小时：必应换图后最迟一小时内同步。
 // 任何一步失败都返回 502（不缓存），前端会自动退回本地 wallpaper.jpg。
 
@@ -10,7 +10,7 @@ const TTL = 3600; // 秒
 const cached = { cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': TTL, '400-599': -1 } } };
 const fail = (msg) => new Response(msg, { status: 502, headers: { 'Cache-Control': 'no-store' } });
 
-export async function onRequestGet() {
+async function wallpaper() {
   try {
     const meta = await fetch(BING_API, { ...cached, signal: AbortSignal.timeout(5000) });
     if (!meta.ok) return fail(`bing api ${meta.status}`);
@@ -32,3 +32,11 @@ export async function onRequestGet() {
     return fail('wallpaper unavailable');
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/wallpaper' && (request.method === 'GET' || request.method === 'HEAD')) return wallpaper();
+    return env.ASSETS.fetch(request); // 其余交给静态资源（含标准 404）
+  },
+};

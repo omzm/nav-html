@@ -327,7 +327,7 @@ function loadQuote() {
 /* ---------- 壁纸：预加载后淡入，失败保留渐变底 ---------- */
 function loadWallpaper() {
   const bg = $('#bannerBg');
-  // 先试站点自己的 /wallpaper（functions/wallpaper.js 代理必应今日壁纸并缓存），
+  // 先试站点自己的 /wallpaper（worker/index.js 代理必应今日壁纸并缓存），
   // 失败退回仓库里的本地 wallpaper.jpg，再失败就用渐变底
   const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);
   const tryNext = (i) => {

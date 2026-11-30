@@ -21,7 +21,8 @@
 | `data.js` | **数据文件**：分类、链接、站点设置都在这里 |
 | `icon.svg` | 站点图标（随系统深浅色自动换底色） |
 | `wallpaper.jpg` | 壁纸兜底图（日常壁纸见下文） |
-| `functions/wallpaper.js` | Cloudflare Pages Function：`/wallpaper` 返回必应今日壁纸（见下文） |
+| `worker/index.js` | Cloudflare Worker：`/wallpaper` 返回必应今日壁纸，其余请求交给静态文件（见下文） |
+| `wrangler.jsonc`、`.assetsignore` | Cloudflare 部署配置：站点根目录作静态资源，哪些文件不公开 |
 
 ## 怎么改链接
 
@@ -41,7 +42,7 @@
 
 ## 部署
 
-仓库根目录就是站点根目录，不需要构建命令。推荐部署在 **Cloudflare Pages**：根目录的 `functions/` 会被自动识别，每日壁纸才能工作。部署在 GitHub Pages、Vercel 等纯静态托管上也能用，只是没有 `/wallpaper` 接口，壁纸会一直用仓库里的 `wallpaper.jpg`。
+仓库根目录就是站点根目录，不需要构建命令。推荐部署在 **Cloudflare Workers（静态资源）**：连接仓库后部署命令用默认的 `npx wrangler deploy`，会读取 `wrangler.jsonc`；**其中的 `name` 要和 Cloudflare 里这个 Worker 的名字一致**。`.assetsignore` 里列出的文件（`worker/`、`wrangler.jsonc`、`README.md` 等）不会作为静态文件公开。部署在 GitHub Pages、Vercel 等纯静态托管上也能用，只是没有 `/wallpaper` 接口，壁纸会一直用仓库里的 `wallpaper.jpg`。
 
 ## 隐私分类（暗号门）
 
@@ -53,7 +54,7 @@
 
 前端依次尝试：站点自己的 `/wallpaper` → 仓库里的 `wallpaper.jpg` → 渐变底色。
 
-- `/wallpaper` 由 `functions/wallpaper.js`（Cloudflare Pages Function）提供：请求必应的每日壁纸接口，取 1920×1080 原图并原样返回
+- `/wallpaper` 由 `worker/index.js`（Cloudflare Worker）提供：请求必应的每日壁纸接口，取 1920×1080 原图并原样返回
 - 结果在 Cloudflare 边缘缓存一小时，浏览器也缓存一小时，所以必应换图后最迟一小时内同步，页面速度不受影响（壁纸在页面加载完后才预加载、淡入）
 - 任何一步失败（必应不通、返回的不是图片）都返回 502 且不缓存，前端自动退回本地图
 - 仓库里不再存每日变化的图，也不依赖 GitHub Actions 的定时任务；`wallpaper.jpg` 只作兜底，不会自动更新
