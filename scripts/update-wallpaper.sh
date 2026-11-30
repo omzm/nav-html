@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# 每日壁纸更新：取必应今日壁纸原图（1920x1080），覆盖仓库根目录的 wallpaper.jpg
-# 与墨鱼 ddgksf2013.top 的 by.jpg 同一种做法：前端只引固定文件名，换图靠覆盖文件
+# 每日壁纸更新：取必应今日壁纸原图（1920x1080），写到指定路径（默认仓库根目录的 wallpaper.jpg）
+# 用法：bash scripts/update-wallpaper.sh [输出路径]
+# 工作流里输出到 /tmp，再由工作流 force-push 到 wallpaper 分支（单提交，避免每天一张图撑大 .git）
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+out="${1:-wallpaper.jpg}"
 API="https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN"
-json="$(curl -fsS --retry 3 "$API")"
+json="$(curl -fsS --retry 3 --max-time 30 "$API")"
 path="$(printf '%s' "$json" | sed -n 's/.*"url"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
 if [ -z "$path" ]; then
   echo "未能从必应接口解析出图片地址" >&2
@@ -17,7 +19,7 @@ url="https://www.bing.com${path}"
 
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
-curl -fsS --retry 3 "$url" -o "$tmp"
+curl -fsS --retry 3 --max-time 60 "$url" -o "$tmp"
 
 # 基本校验：必须是 JPEG 且体积合理
 if ! head -c 3 "$tmp" | od -An -tx1 | grep -qi 'ff d8 ff'; then
@@ -30,10 +32,5 @@ if [ "$size" -lt 20000 ]; then
   exit 1
 fi
 
-if [ -f wallpaper.jpg ] && cmp -s "$tmp" wallpaper.jpg; then
-  echo "壁纸无变化，跳过"
-  exit 0
-fi
-
-cp "$tmp" wallpaper.jpg
-echo "壁纸已更新：${url}（${size} bytes）"
+cp "$tmp" "$out"
+echo "壁纸已下载：${url}（${size} bytes）→ ${out}"

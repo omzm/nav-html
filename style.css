@@ -91,7 +91,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .cat-icon .emoji { font-size: 16px; }
 .sidebar-foot { padding: 12px; border-top: 1px solid var(--border); text-align: center; }
 .uptime { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
-.version { font-size: 12px; color: var(--text-4); }
+.version { font-size: 12px; color: var(--text-3); }
 .overlay { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
 .icon-btn { display: inline-flex; padding: 6px; border-radius: 8px; }
 .icon-btn svg { width: 22px; height: 22px; }
@@ -152,7 +152,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   box-shadow: 0 4px 15px rgba(0,0,0,0.15);
   transition: background-color 0.3s, box-shadow 0.3s;
 }
-.search-wrap input::placeholder { color: #9ca3af; }
+.search-wrap input::placeholder { color: #7b8190; }
 .search-wrap input:focus { outline: none; background: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.15), 0 0 0 2px rgba(255,255,255,0.55); }
 .search-icon { position: absolute; left: 15px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: #666666; pointer-events: none; }
 .search-clear { position: absolute; right: 12px; top: 50%; translate: 0 -50%; display: inline-flex; color: #666666; padding: 2px; }
@@ -164,6 +164,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   font-size: 10px; font-family: inherit; pointer-events: none;
 }
 @media (pointer: coarse), (max-width: 640px) { .search-kbd { display: none; } }
+@media (pointer: coarse) { .search-wrap input { font-size: 16px; } }
 /* 每日一言：改用墨鱼公告条的深色半透明底 + 白字，不再用浅色毛玻璃（雾蒙蒙看不清） */
 .quote-pill {
   margin-top: 14px; max-width: 500px; width: 100%;
@@ -204,10 +205,10 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   position: relative; display: block; overflow: hidden;
   min-height: 74px; padding: 13px 14px;
   border: 1px solid var(--border); border-radius: 8px;
-  background: var(--surface-80); backdrop-filter: blur(4px);
+  background: var(--surface-80);
   transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
-.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border-strong); }
+@media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border-strong); } }
 .card:active { transform: scale(0.97); }
 .card-row { position: relative; display: flex; align-items: flex-start; gap: 11px; }
 .card-icon {
@@ -216,7 +217,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   border-radius: 8px; background: var(--hover); overflow: hidden;
   transition: transform 0.3s;
 }
-.card:hover .card-icon { transform: scale(1.1); }
+@media (hover: hover) { .card:hover .card-icon { transform: scale(1.1); } }
 .card-icon img { width: 24px; height: 24px; object-fit: contain; }
 .card-icon .emoji { font-size: 20px; }
 .card-icon .globe { width: 20px; height: 20px; color: var(--text-4); }
@@ -230,12 +231,12 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 
 .empty { text-align: center; padding: 80px 0; }
 .empty-title { font-size: 17px; font-weight: 500; color: var(--text-3); }
-.empty-sub { font-size: 13.5px; color: var(--text-4); margin-top: 8px; }
+.empty-sub { font-size: 13.5px; color: var(--text-3); margin-top: 8px; }
 
 /* ---------- 页脚 ---------- */
 .footer {
   border-top: 1px solid var(--border);
-  background: var(--surface-80); backdrop-filter: blur(24px);
+  background: var(--surface-80);
   padding: 20px 16px 24px; text-align: center;
   font-size: 13px; color: var(--text-3);
   display: flex; flex-direction: column; gap: 10px;

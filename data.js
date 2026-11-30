@@ -468,8 +468,11 @@ const SECRET_DATA = "IABZFRoWHllBW1mS4euc3Pqe8+yT2tNZV1tZEhgUFVlBW1lHCA0cWw9GJ1l
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00", // 建站日期（侧边栏运行计时）
-  version: "1.0.6",
+  version: "1.0.7",
   github: "https://github.com/omzm/nav-html",
   email: "anchen770@gmail.com",
-  wallpaper: "wallpaper.jpg", // 本地文件：GitHub Actions 每天覆盖为必应今日壁纸原图（1920x1080）
+  // 每日壁纸：GitHub Actions 每天把必应原图（1920x1080）force-push 到 wallpaper 分支（单提交，不涨仓库），经 jsDelivr 取用；
+  // 失败（分支还没生成 / CDN 不通）自动退回仓库里的本地 wallpaper.jpg
+  wallpaper: "https://cdn.jsdelivr.net/gh/omzm/nav-html@wallpaper/wallpaper.jpg",
+  wallpaperFallback: "wallpaper.jpg",
 };

@@ -1,7 +1,7 @@
 name: 每日壁纸
 
 # 必应 zh-CN 每日壁纸在北京时间约 00:00 更新：
-# 主跑 00:30（UTC 16:30），兜底 04:30 再跑一次（脚本幂等，无变化不提交）
+# 主跑 00:30（UTC 16:30），兜底 04:30 再跑一次（幂等，无变化不推送）
 on:
   schedule:
     - cron: '30 16 * * *'
@@ -21,17 +21,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 取必应今日壁纸覆盖 wallpaper.jpg
-        run: bash scripts/update-wallpaper.sh
+      - name: 取必应今日壁纸
+        run: bash scripts/update-wallpaper.sh /tmp/wallpaper.jpg
 
-      - name: 有变化才提交
+      - name: 有变化才推到 wallpaper 分支（单提交 force-push，不让 main 历史变大）
         run: |
-          if git diff --quiet -- wallpaper.jpg; then
-            echo "壁纸无变化，不提交"
+          # 和分支上现有的比，没变化就退出
+          if git fetch --depth=1 origin wallpaper 2>/dev/null; then
+            git show FETCH_HEAD:wallpaper.jpg > /tmp/old.jpg 2>/dev/null || true
+          fi
+          if [ -f /tmp/old.jpg ] && cmp -s /tmp/old.jpg /tmp/wallpaper.jpg; then
+            echo "壁纸无变化，不推送"
             exit 0
           fi
+          d="$(mktemp -d)"
+          cp /tmp/wallpaper.jpg "$d/wallpaper.jpg"
+          cd "$d"
+          git init -q -b wallpaper
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add wallpaper.jpg
-          git commit -m "chore: 每日壁纸更新 $(TZ=Asia/Shanghai date +%F)"
-          git push
+          git commit -qm "每日壁纸 $(TZ=Asia/Shanghai date +%F)"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -f origin wallpaper
+
+      - name: 刷新 jsDelivr 缓存（失败不影响）
+        run: curl -fsS -m 20 "https://purge.jsdelivr.net/gh/${{ github.repository }}@wallpaper/wallpaper.jpg" || true

@@ -69,6 +69,7 @@ function renderNav() {
   const mk = (label, icon, idx) => {
     const btn = document.createElement('button');
     btn.className = 'cat-item' + (activeCat === idx ? ' active' : '');
+    if (activeCat === idx) btn.setAttribute('aria-current', 'true');
     btn.innerHTML = `<span class="cat-icon">${icon}</span><span>${esc(label)}</span>`;
     btn.addEventListener('click', () => selectCategory(idx));
     nav.appendChild(btn);
@@ -94,7 +95,7 @@ function renderSections(query) {
     sec.innerHTML = `
       <div class="cat-head">
         <div class="cat-head-icon">${iconHtml(cat.icon) || GLOBE_ICON}</div>
-        <div><h2>${esc(cat.name)}</h2><p>${cat.links.length} 个网站</p></div>
+        <div><h2>${esc(cat.name)}</h2><p>${q ? `${links.length} / ${cat.links.length}` : cat.links.length} 个网站</p></div>
       </div>
       <div class="grid"></div>`;
     const grid = sec.querySelector('.grid');
@@ -125,8 +126,18 @@ function renderAll() {
 }
 
 /* ---------- 交互 ---------- */
+/* 清空搜索框并恢复 UI（清除按钮 + 快捷键提示），不重新渲染 */
+function resetSearchUI() {
+  const input = $('#searchInput');
+  input.value = '';
+  $('#searchClear').hidden = true;
+  $('#searchKbd').style.display = '';
+}
+
 function selectCategory(idx) {
   activeCat = idx;
+  // 搜索过滤中目标分类可能已被过滤掉（点了没反应），先清空搜索再定位
+  if ($('#searchInput').value) { resetSearchUI(); renderSections(''); }
   renderNav();
   closeSidebar();
   requestAnimationFrame(() => {
@@ -165,15 +176,13 @@ searchInput.addEventListener('input', () => {
   $('#searchKbd').style.display = v ? 'none' : '';
   const phrase = v.trim();
   if (phrase === '开门') {
-    searchInput.value = '';
-    $('#searchClear').hidden = true;
+    resetSearchUI();
     searchInput.blur();
     unlock();
     return;
   }
   if (phrase === '关门') {
-    searchInput.value = '';
-    $('#searchClear').hidden = true;
+    resetSearchUI();
     searchInput.blur();
     lock();
     return;
@@ -181,13 +190,22 @@ searchInput.addEventListener('input', () => {
   renderSections(v);
 });
 $('#searchClear').addEventListener('click', () => {
-  searchInput.value = '';
-  $('#searchClear').hidden = true;
+  resetSearchUI();
   renderSections('');
   searchInput.focus();
 });
+searchInput.addEventListener('keydown', (e) => {
+  if (e.isComposing || e.keyCode === 229) return; // 输入法选词中的回车/Esc 不处理
+  if (e.key === 'Enter' && searchInput.value.trim()) {
+    document.querySelector('#sections .card')?.click(); // 回车打开第一个结果
+  } else if (e.key === 'Escape' && searchInput.value) {
+    resetSearchUI();
+    renderSections('');
+  }
+});
 $('#exitPrivate').addEventListener('click', lock);
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#sidebar').classList.contains('open')) { closeSidebar(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     searchInput.focus();
@@ -211,6 +229,8 @@ $('#themeToggle').addEventListener('click', () => {
 
 /* ---------- 滚动：移动顶栏 + 返回顶部进度环 ---------- */
 const ring = $('#ringFg');
+const mobileBar = $('#mobileBar');
+const pageHeader = $('#pageHeader');
 const CIRC = 2 * Math.PI * 22;
 ring.style.strokeDasharray = String(CIRC);
 ring.style.strokeDashoffset = String(CIRC);
@@ -222,7 +242,7 @@ window.addEventListener('scroll', () => {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     ring.style.strokeDashoffset = String(CIRC * (1 - (max > 0 ? Math.min(y / max, 1) : 0)));
-    $('#mobileBar').classList.toggle('show', y > $('#pageHeader').offsetHeight);
+    mobileBar.classList.toggle('show', y > pageHeader.offsetHeight);
     ticking = false;
   });
 }, { passive: true });
@@ -249,25 +269,32 @@ const FALLBACK_QUOTES = [
 ];
 function loadQuote() {
   const dayIdx = Math.floor((Date.now() + 8 * 3600000) / 86400000) % FALLBACK_QUOTES.length;
-  fetch('https://v.api.aa1.cn/api/yiyan/index.php', { signal: AbortSignal.timeout(3000) })
+  // 不用 AbortSignal.timeout：Safari < 16.4 没有它，会直接抛错、连带后面的壁纸加载一起中断
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 3000);
+  fetch('https://v.api.aa1.cn/api/yiyan/index.php', { signal: ctl.signal })
     .then((r) => (r.ok ? r.text() : Promise.reject(new Error('bad'))))
     .then((t) => {
       const quote = t.replace(/<[^>]*>/g, '').trim();
       $('#dailyQuote').textContent = quote || FALLBACK_QUOTES[dayIdx];
     })
-    .catch(() => { $('#dailyQuote').textContent = FALLBACK_QUOTES[dayIdx]; });
+    .catch(() => { $('#dailyQuote').textContent = FALLBACK_QUOTES[dayIdx]; })
+    .finally(() => clearTimeout(timer));
 }
 
 /* ---------- 壁纸：预加载后淡入，失败保留渐变底 ---------- */
 function loadWallpaper() {
-  const img = new Image();
-  img.onload = () => {
-    const bg = $('#bannerBg');
-    bg.style.backgroundImage = `url("${SITE_CONFIG.wallpaper}")`;
-    bg.classList.add('loaded');
+  const bg = $('#bannerBg');
+  // 先试每日更新的 CDN 地址，失败退回仓库里的本地 wallpaper.jpg，再失败就用渐变底
+  const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);
+  const tryNext = (i) => {
+    if (i >= sources.length) { bg.classList.add('loaded'); return; }
+    const img = new Image();
+    img.onload = () => { bg.style.backgroundImage = `url("${sources[i]}")`; bg.classList.add('loaded'); };
+    img.onerror = () => tryNext(i + 1);
+    img.src = sources[i];
   };
-  img.onerror = () => { $('#bannerBg').classList.add('loaded'); };
-  img.src = SITE_CONFIG.wallpaper;
+  tryNext(0);
 }
 
 /* ---------- 初始化 ---------- */

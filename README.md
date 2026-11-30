@@ -36,16 +36,17 @@
 - ❌ 后台管理、登录（改数据直接编辑 `data.js`）
 - ❌ 今日热门、点击计数、全站浏览量
 - ❌ 提交收录
-- ✅ 保留：前台 UI、分类侧边栏、搜索、必应每日壁纸、每日一言（接口直连，失败用本地句子）、深色模式、运行计时、Ctrl/⌘+K 聚焦搜索
+- ✅ 保留：前台 UI、分类侧边栏、搜索、必应每日壁纸、每日一言（接口直连，失败用本地句子）、深色模式、运行计时、Ctrl/⌘+K 聚焦搜索、回车打开第一个结果、Esc 清空搜索/关闭抽屉
 
 ## 每日壁纸怎么换的
 
-与墨鱼的 `by.jpg` 同一种做法：前端只引用固定文件 `wallpaper.jpg`，换图靠覆盖文件。
+前端先取 `wallpaper` 分支上的 `wallpaper.jpg`（经 jsDelivr），失败退回主分支里的本地 `wallpaper.jpg`，再失败就显示渐变底。
 
-- `.github/workflows/wallpaper.yml` 每天北京时间 00:30（兜底 04:30）跑 `scripts/update-wallpaper.sh`
-- 脚本取必应今日壁纸原图 1920×1080，校验后覆盖 `wallpaper.jpg`，有变化才自动提交，GitHub Pages 随之更新
-- 也可以在 Actions 页手动触发（workflow_dispatch）
+- `.github/workflows/wallpaper.yml` 每天北京时间 00:30（兜底 04:30）跑 `scripts/update-wallpaper.sh`，取必应今日壁纸原图 1920×1080 并校验
+- 有变化才把它 **force-push 成 `wallpaper` 分支上的单个提交**（主分支历史不再每天多一张图），再刷新 jsDelivr 缓存
+- 首次使用：在 Actions 页手动触发一次（workflow_dispatch）生成 `wallpaper` 分支；之前这样做之前主分支里已有的壁纸历史不会被清掉
+- 主分支里的 `wallpaper.jpg` 只作兜底，不再自动更新
 
 ## 版本
 
-v1.0.0 · 版本号在 `data.js` 的 `SITE_CONFIG.version`，显示在侧边栏页脚。
+版本号在 `data.js` 的 `SITE_CONFIG.version`，显示在侧边栏页脚（当前 v1.0.7）。
