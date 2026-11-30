@@ -132,13 +132,13 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.42));
 }
-.banner-inner { position: relative; padding: 26px 16px 32px; display: flex; flex-direction: column; align-items: center; }
+.banner-inner { position: relative; padding: 26px 16px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px; }
 .banner-menu-row { width: 100%; display: flex; justify-content: flex-end; margin-bottom: 6px; }
 @media (max-width: 1023.5px) {
   /* 手机端汉堡钮改浮动定位：不再独占一整行把内容往下挤、右侧留一大片空白；
      内容区上下留白对称、元素间距拉匀，不再上空下挤 */
   .banner-menu-row { position: absolute; top: 10px; right: 12px; width: auto; margin-bottom: 0; z-index: 3; }
-  .banner-inner { padding: 34px 14px 34px; }
+  .banner-inner { padding: 34px 14px 34px; min-height: 224px; }
   .banner h1 { margin-bottom: 16px; }
   .quote-pill { margin-top: 14px; }
 }
@@ -167,7 +167,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 /* 每日一言：改用墨鱼公告条的深色半透明底 + 白字，不再用浅色毛玻璃（雾蒙蒙看不清） */
 .quote-pill {
   margin-top: 12px; max-width: 500px; width: 100%;
-  min-height: 24px; padding: 4px 12px; border-radius: 12px;
+  min-height: 24px; padding: 4px 12px; border-radius: 999px;
   background: rgba(0,0,0,0.2); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255,255,255,0.15);
   color: rgba(255,255,255,0.92); font-size: 12px; text-align: center; line-height: 1.5;
