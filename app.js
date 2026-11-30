@@ -340,7 +340,6 @@ document.title = `${SITE_CONFIG.title} - 一些常用的工具`;
 $('#versionText').textContent = `v${SITE_CONFIG.version}`;
 $('#year').textContent = String(new Date().getFullYear());
 $('#mailLink').href = `mailto:${SITE_CONFIG.email}`;
-$('#githubLink').href = SITE_CONFIG.github;
 $('#searchKbd').textContent = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '') ? '⌘ K' : 'Ctrl K';
 renderAll();
 tickUptime();
