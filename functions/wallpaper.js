@@ -1,0 +1,34 @@
+// Cloudflare Pages Function：GET /wallpaper → 必应今日壁纸（1920x1080 原图）
+// 部署在 Cloudflare Pages 时，仓库根目录的 functions/ 会被自动识别，不需要构建命令。
+// 取图结果在 Cloudflare 边缘缓存一小时，浏览器也缓存一小时：必应换图后最迟一小时内同步。
+// 任何一步失败都返回 502（不缓存），前端会自动退回本地 wallpaper.jpg。
+
+const BING_API = 'https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN';
+const TTL = 3600; // 秒
+
+// 子请求走 Cloudflare 缓存：成功的缓存一小时，错误不缓存
+const cached = { cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': TTL, '400-599': -1 } } };
+const fail = (msg) => new Response(msg, { status: 502, headers: { 'Cache-Control': 'no-store' } });
+
+export async function onRequestGet() {
+  try {
+    const meta = await fetch(BING_API, { ...cached, signal: AbortSignal.timeout(5000) });
+    if (!meta.ok) return fail(`bing api ${meta.status}`);
+    const path = (await meta.json())?.images?.[0]?.url;
+    if (!path) return fail('bing api: no image url');
+
+    // 只允许 www.bing.com，避免上游返回奇怪地址时被拿去请求别的主机
+    const url = new URL(path, 'https://www.bing.com');
+    if (url.hostname !== 'www.bing.com') return fail('unexpected image host');
+
+    const img = await fetch(url, { ...cached, signal: AbortSignal.timeout(8000) });
+    const type = img.headers.get('content-type') || '';
+    if (!img.ok || !type.startsWith('image/')) return fail(`bing image ${img.status}`);
+
+    return new Response(img.body, {
+      headers: { 'Content-Type': type, 'Cache-Control': `public, max-age=${TTL}` },
+    });
+  } catch {
+    return fail('wallpaper unavailable');
+  }
+}

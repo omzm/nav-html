@@ -327,11 +327,9 @@ function loadQuote() {
 /* ---------- 壁纸：预加载后淡入，失败保留渐变底 ---------- */
 function loadWallpaper() {
   const bg = $('#bannerBg');
-  // 先试每日更新的 CDN 地址，失败退回仓库里的本地 wallpaper.jpg，再失败就用渐变底
-  // jsDelivr 对分支地址的缓存可能很久：带上日期参数（北京时间 01:00 换日，晚于 00:30 的更新），每天强制取新图
-  const day = Math.floor((Date.now() + 7 * 3600000) / 86400000);
-  const remote = SITE_CONFIG.wallpaper ? `${SITE_CONFIG.wallpaper}?d=${day}` : '';
-  const sources = [remote, SITE_CONFIG.wallpaperFallback].filter(Boolean);
+  // 先试站点自己的 /wallpaper（functions/wallpaper.js 代理必应今日壁纸并缓存），
+  // 失败退回仓库里的本地 wallpaper.jpg，再失败就用渐变底
+  const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);
   const tryNext = (i) => {
     if (i >= sources.length) { bg.classList.add('loaded'); return; }
     const img = new Image();
