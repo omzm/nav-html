@@ -204,7 +204,7 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
 @media (min-width: 1536px) { .grid { grid-template-columns: repeat(4, 1fr); } }
 
 .card {
-  position: relative; display: block; overflow: hidden;
+  position: relative; display: flex; align-items: center; overflow: hidden;
   min-height: 74px; padding: 13px 14px;
   border: 1px solid var(--border); border-radius: 8px;
   background: var(--surface-80);
@@ -212,7 +212,7 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
 }
 @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border-strong); } }
 .card:active { transform: scale(0.97); }
-.card-row { position: relative; display: flex; align-items: flex-start; gap: 11px; }
+.card-row { position: relative; display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
 .card-icon {
   flex-shrink: 0; width: 40px; height: 40px;
   display: flex; align-items: center; justify-content: center;

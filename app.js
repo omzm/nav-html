@@ -247,17 +247,31 @@ const pageHeader = $('#pageHeader');
 const CIRC = 2 * Math.PI * 22;
 ring.style.strokeDasharray = String(CIRC);
 ring.style.strokeDashoffset = String(CIRC);
-let ticking = false;
+/* 滚动时用 rAF 循环逐帧读实时 scrollY 更新进度环：
+   只靠 scroll 事件在 iOS 惯性滚动下触发太稀，环会一格一格跳；逐帧跟随才顺滑。
+   位置连续多帧不变后自动停循环，不空转。 */
+let ringRunning = false;
+let ringLastY = -1;
+let ringStill = 0;
+function ringLoop() {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  ring.style.strokeDashoffset = String(CIRC * (1 - (max > 0 ? Math.min(y / max, 1) : 0)));
+  mobileBar.classList.toggle('show', y > pageHeader.offsetHeight);
+  if (y === ringLastY) {
+    if (++ringStill > 8) { ringRunning = false; return; }
+  } else {
+    ringStill = 0;
+    ringLastY = y;
+  }
+  requestAnimationFrame(ringLoop);
+}
 window.addEventListener('scroll', () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    ring.style.strokeDashoffset = String(CIRC * (1 - (max > 0 ? Math.min(y / max, 1) : 0)));
-    mobileBar.classList.toggle('show', y > pageHeader.offsetHeight);
-    ticking = false;
-  });
+  if (!ringRunning) {
+    ringRunning = true;
+    ringStill = 0;
+    requestAnimationFrame(ringLoop);
+  }
 }, { passive: true });
 $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
