@@ -296,6 +296,12 @@ const NAV_DATA = [
         "url": "https://mangayun.com",
         "desc": "漫画没有广告",
         "icon": null
+      },
+      {
+        "title": "FlixPilot",
+        "url": "https://fp.taotu.ink/",
+        "desc": "私人流媒体管理中心",
+        "icon": ""
       }
     ]
   },
