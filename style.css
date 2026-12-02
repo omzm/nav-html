@@ -2,7 +2,7 @@
   color-scheme: light;
   --bg: #f9fafb;
   --surface: #ffffff;
-  --surface-80: rgba(255, 255, 255, 0.8);
+  --surface-soft: rgba(255, 255, 255, 0.8);
   --surface-95: rgba(255, 255, 255, 0.95);
   --head-bg: #f9fafb;
   --border: #e5e7eb;
@@ -23,7 +23,7 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #111827;
   --surface: #1f2937;
-  --surface-80: rgba(31, 41, 55, 0.5);
+  --surface-soft: rgba(31, 41, 55, 0.5);
   --surface-95: rgba(17, 24, 39, 0.95);
   --head-bg: rgba(31, 41, 55, 0.5);
   --border: rgba(55, 65, 81, 0.5);
@@ -201,7 +201,7 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
   position: relative; display: flex; align-items: center; overflow: hidden;
   min-height: 74px; padding: 13px 14px;
   border: 1px solid var(--border); border-radius: 8px;
-  background: var(--surface-80);
+  background: var(--surface-soft);
   transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border-strong); } }
@@ -239,7 +239,7 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
 
 .footer {
   border-top: 1px solid var(--border);
-  background: var(--surface-80);
+  background: var(--surface-soft);
   padding: 20px 16px 24px; text-align: center;
   font-size: 13px; color: var(--text-3);
   display: flex; flex-direction: column; gap: 10px;
@@ -247,7 +247,6 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
 .footer a { display: inline-flex; vertical-align: middle; margin-left: 4px; }
 .footer a svg { width: 16px; height: 16px; }
 .footer a:hover { color: var(--accent); }
-#githubLink { font-weight: 600; color: var(--text); }
 
 .fab {
   position: fixed; right: 20px; z-index: 15;
@@ -278,7 +277,6 @@ html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0
   font-size: 13.5px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
   animation: fade-in 0.25s ease both;
 }
-.toast[hidden] { display: none; }
 .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -290,3 +288,7 @@ html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0
 .view-btn svg { width: 13px; height: 13px; flex: none; }
 .view-btn.active { background: color-mix(in srgb, var(--accent) 13%, var(--surface)); color: var(--accent); font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10); }
 .file-icon { color: var(--accent); }
+
+.no-anim .cat-section { animation: none; }
+.view-bar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.stat-icon { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }

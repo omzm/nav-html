@@ -100,7 +100,7 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "Github Hosts",
+        "title": "GitHub Hosts",
         "url": "https://hosts.gitcdn.top",
         "desc": "Github加速Hosts",
         "icon": null
@@ -160,7 +160,7 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "临时邮箱",
+        "title": "自建临时邮箱",
         "url": "https://mailweb.anchen.dpdns.org",
         "desc": "cf 自建",
         "icon": null
@@ -310,7 +310,7 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "Zeabue",
+        "title": "Zeabur",
         "url": "https://zeabur.com",
         "desc": "服务器",
         "icon": null
@@ -456,7 +456,7 @@ const SECRET_DATA = "IABZFRoWHllBWZLh65zc+p7z7JPa01lXWRIYFBVZQVlHCA0cWw9GJ1lKTEN
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00",
-  version: "1.0.18",
+  version: "1.0.19",
   email: "anchen770@gmail.com",
 
   wallpaper: "/wallpaper",
