@@ -298,7 +298,7 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "FlixPilot",
+        "title": "乐蛙影视站",
         "url": "https://fp.taotu.ink/",
         "desc": "私人流媒体管理中心",
         "icon": ""
