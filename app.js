@@ -10,6 +10,7 @@ let viewMode = 'default';
 const ALL_ICON = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.75L12 3l9 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.75V20h13V9.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20v-6h5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GLOBE_ICON = '<svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>';
 const EXT_ICON = '<svg class="card-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>';
+const COPY_ICON = '<svg class="card-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="11" height="11" rx="2" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -136,6 +137,25 @@ function renderSections(query) {
 
 const FILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 3v5h5"/></svg>';
 
+async function copyLink(url, title) {
+  try {
+    await navigator.clipboard.writeText(url);
+    toast(`已复制 ${title}`);
+    return;
+  } catch {}
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  if (ok) toast(`已复制 ${title}`);
+  else toast('复制失败，请长按卡片复制链接', 'warn');
+}
+
 function renderFiles(query) {
   const wrap = $('#sections');
   wrap.innerHTML = '';
@@ -158,13 +178,12 @@ function renderFiles(query) {
       const a = document.createElement('a');
       a.className = 'card';
       a.href = f.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+      a.addEventListener('click', (e) => { e.preventDefault(); copyLink(f.url, f.title); });
       a.innerHTML = `
         <div class="card-row">
           <div class="card-icon file-icon">${FILE_ICON}</div>
           <div class="card-body">
-            <div class="card-title-row"><span class="card-title">${esc(f.title)}</span>${EXT_ICON}</div>
+            <div class="card-title-row"><span class="card-title">${esc(f.title)}</span>${COPY_ICON}</div>
             <p class="card-desc">${esc(f.desc || '')}</p>
             <p class="card-author">${esc(f.author || '')}</p>
           </div>
