@@ -1,17 +1,16 @@
-// 收藏夹（纯前端版）：数据来自 data.js，无后端、无数据库
 'use strict';
 
 const $ = (sel) => document.querySelector(sel);
 
 let unlocked = false;
 let privateCats = [];
-let activeCat = null; // null = 全部分类（仅用于侧边栏高亮与滚动定位）
+let activeCat = null;
+let viewMode = 'default';
 
 const ALL_ICON = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.75L12 3l9 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.75V20h13V9.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20v-6h5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GLOBE_ICON = '<svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>';
 const EXT_ICON = '<svg class="card-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>';
 
-/* ---------- 工具 ---------- */
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -22,7 +21,7 @@ function isEmojiIcon(s) {
 function domainOf(url) { try { return new URL(url).hostname; } catch { return ''; } }
 
 let toastTimer;
-/* 提示条图标（照墨鱼的配色：成功绿勾 #4ade80、提醒黄叹号 #facc15），手绘 SVG */
+
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4"/></svg>',
   warn: '<svg viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5"/><path d="M12 16.4h.01"/></svg>',
@@ -37,7 +36,6 @@ function toast(msg, type = 'success') {
   toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
 }
 
-/* ---------- 私密分类解码（XOR 123 + Base64，名字/描述/链接一起编码；只是混淆，不是加密） ---------- */
 function decodeSecret() {
   const bin = atob(SECRET_DATA);
   const bytes = new Uint8Array(bin.length);
@@ -45,7 +43,6 @@ function decodeSecret() {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-/* ---------- 渲染 ---------- */
 function currentCats() {
   return unlocked ? NAV_DATA.concat(privateCats) : NAV_DATA;
 }
@@ -53,10 +50,9 @@ function currentCats() {
 function iconHtml(icon) {
   if (isSvg(icon)) {
     if (/currentColor/.test(icon)) return icon;
-    // 双色图标（含白色抠图细节，如邮箱接码）：保持原样，只标 data-mono 供深色模式反相
+
     if (/#fff|#ffffff/i.test(icon)) return icon.replace('<svg', '<svg data-mono');
-    // 单色图标：写死的纯黑/深灰 fill 换成 currentColor，跟随文字颜色（侧边栏是灰、选中变蓝、深色变浅），不再一团黑；
-    // 完全没写 fill 的（默认纯黑）给 svg 根加 fill="currentColor" 让路径继承
+
     let s = icon.replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"');
     if (!/fill="/.test(s)) s = s.replace('<svg', '<svg fill="currentColor"');
     return s;
@@ -112,7 +108,7 @@ function renderSections(query) {
     sec.innerHTML = `
       <div class="cat-head">
         <div class="cat-head-icon">${iconHtml(cat.icon) || GLOBE_ICON}</div>
-        <div><h2>${esc(cat.name)}</h2><p>${q ? `${links.length} / ${cat.links.length}` : cat.links.length} 个网站</p></div>
+        <div><h2>${esc(cat.name)}</h2></div>
       </div>
       <div class="grid"></div>`;
     const grid = sec.querySelector('.grid');
@@ -134,16 +130,87 @@ function renderSections(query) {
     }
     wrap.appendChild(sec);
   });
+  mountToggle();
   $('#emptyState').hidden = visible > 0;
+}
+
+const FILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 3v5h5"/></svg>';
+
+function renderFiles(query) {
+  const wrap = $('#sections');
+  wrap.innerHTML = '';
+  const q = (query || '').trim().toLowerCase();
+  let visible = 0;
+  RAW_FILE_CATS.forEach((cat) => {
+    const files = q ? cat.files.filter((f) => `${f.title} ${f.desc || ''} ${f.author || ''}`.toLowerCase().includes(q)) : cat.files;
+    if (!files.length) return;
+    visible += files.length;
+    const sec = document.createElement('section');
+    sec.className = 'cat-section';
+    sec.innerHTML = `
+      <div class="cat-head">
+        <div class="cat-head-icon">${iconHtml(cat.icon) || FILE_ICON}</div>
+        <div><h2>${esc(cat.name)}</h2></div>
+      </div>
+      <div class="grid"></div>`;
+    const grid = sec.querySelector('.grid');
+    for (const f of files) {
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = f.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = `
+        <div class="card-row">
+          <div class="card-icon file-icon">${FILE_ICON}</div>
+          <div class="card-body">
+            <div class="card-title-row"><span class="card-title">${esc(f.title)}</span>${EXT_ICON}</div>
+            <p class="card-desc">${esc(f.desc || '')}</p>
+            <p class="card-author">${esc(f.author || '')}</p>
+          </div>
+        </div>`;
+      grid.appendChild(a);
+    }
+    wrap.appendChild(sec);
+  });
+  mountToggle();
+  $('#emptyState').hidden = visible > 0;
+}
+
+function renderContent(query) {
+  if (viewMode === 'files') renderFiles(query); else renderSections(query);
+}
+
+function setView(mode) {
+  viewMode = mode;
+  toggleEl.querySelectorAll('.view-btn').forEach((b) => {
+    const on = b.dataset.view === mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  renderContent($('#searchInput').value);
+}
+
+const LIST_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 6H21M8.5 12H21M8.5 18H21M3.6 6h.01M3.6 12h.01M3.6 18h.01"/></svg>';
+const FOLDER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const toggleEl = document.createElement('div');
+toggleEl.className = 'view-toggle';
+toggleEl.setAttribute('role', 'tablist');
+toggleEl.setAttribute('aria-label', '视图切换');
+toggleEl.innerHTML = `
+  <button class="view-btn active" data-view="default" role="tab" aria-selected="true">${LIST_ICON}默认</button>
+  <button class="view-btn" data-view="files" role="tab" aria-selected="false">${FOLDER_ICON}文件</button>`;
+toggleEl.querySelectorAll('.view-btn').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+function mountToggle() {
+  const head = document.querySelector('#sections .cat-section .cat-head');
+  if (head) head.appendChild(toggleEl);
 }
 
 function renderAll() {
   renderNav();
-  renderSections($('#searchInput').value);
+  renderContent($('#searchInput').value);
 }
 
-/* ---------- 交互 ---------- */
-/* 清空搜索框并恢复 UI（清除按钮 + 快捷键提示），不重新渲染 */
 function resetSearchUI() {
   const input = $('#searchInput');
   input.value = '';
@@ -152,10 +219,11 @@ function resetSearchUI() {
 }
 
 function selectCategory(idx) {
+  if (viewMode !== 'default') setView('default');
   activeCat = idx;
-  // 搜索过滤中目标分类可能已被过滤掉（点了没反应），先清空搜索再定位
-  if ($('#searchInput').value) { resetSearchUI(); renderSections(''); }
-  // 原地更新高亮（不重建按钮，键盘焦点不会丢）
+
+  if ($('#searchInput').value) { resetSearchUI(); renderContent(''); }
+
   const key = idx === null ? 'all' : String(idx);
   document.querySelectorAll('#catNav .cat-item').forEach((b) => {
     const on = b.dataset.idx === key;
@@ -210,20 +278,20 @@ searchInput.addEventListener('input', () => {
     lock();
     return;
   }
-  renderSections(v);
+  renderContent(v);
 });
 $('#searchClear').addEventListener('click', () => {
   resetSearchUI();
-  renderSections('');
+  renderContent('');
   searchInput.focus();
 });
 searchInput.addEventListener('keydown', (e) => {
-  if (e.isComposing || e.keyCode === 229) return; // 输入法选词中的回车/Esc 不处理
+  if (e.isComposing || e.keyCode === 229) return;
   if (e.key === 'Enter' && searchInput.value.trim()) {
-    document.querySelector('#sections .card')?.click(); // 回车打开第一个结果
+    document.querySelector('#sections .card')?.click();
   } else if (e.key === 'Escape' && searchInput.value) {
     resetSearchUI();
-    renderSections('');
+    renderContent('');
   }
 });
 $('#exitPrivate').addEventListener('click', lock);
@@ -236,7 +304,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ---------- 侧边栏（移动端抽屉） ---------- */
 function openSidebar() { $('#sidebar').classList.add('open'); $('#overlay').hidden = false; document.body.style.overflow = 'hidden'; }
 function closeSidebar() { $('#sidebar').classList.remove('open'); $('#overlay').hidden = true; document.body.style.overflow = ''; }
 document.querySelectorAll('[data-open-sidebar]').forEach((b) => b.addEventListener('click', openSidebar));
@@ -248,23 +315,19 @@ $('#overlay').addEventListener('click', closeSidebar);
   if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
 }
 
-/* ---------- 主题 ---------- */
 $('#themeToggle').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('theme', next); } catch { /* 忽略 */ }
+  try { localStorage.setItem('theme', next); } catch {  }
 });
 
-/* ---------- 滚动：移动顶栏 + 返回顶部进度环 ---------- */
 const ring = $('#ringFg');
 const mobileBar = $('#mobileBar');
 const pageHeader = $('#pageHeader');
 const CIRC = 2 * Math.PI * 22;
 ring.style.strokeDasharray = String(CIRC);
 ring.style.strokeDashoffset = String(CIRC);
-/* 滚动时用 rAF 循环逐帧读实时 scrollY 更新进度环：
-   只靠 scroll 事件在 iOS 惯性滚动下触发太稀，环会一格一格跳；逐帧跟随才顺滑。
-   位置连续多帧不变后自动停循环，不空转。 */
+
 let ringRunning = false;
 let ringLastY = -1;
 let ringStill = 0;
@@ -290,7 +353,6 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-/* ---------- 运行计时 ---------- */
 function tickUptime() {
   const diff = Math.max(0, Date.now() - new Date(SITE_CONFIG.startDate).getTime());
   const d = Math.floor(diff / 86400000);
@@ -300,7 +362,6 @@ function tickUptime() {
   $('#uptime').textContent = `已稳定运行 ${d} 天 ${h} 时 ${m} 分 ${s} 秒`;
 }
 
-/* ---------- 每日一言：接口直连（支持跨域），失败用本地句子按日期轮换 ---------- */
 const FALLBACK_QUOTES = [
   '生活总会给你答案，但不会马上把一切都告诉你。',
   '保持热爱，奔赴山海。',
@@ -311,7 +372,7 @@ const FALLBACK_QUOTES = [
 ];
 function loadQuote() {
   const dayIdx = Math.floor((Date.now() + 8 * 3600000) / 86400000) % FALLBACK_QUOTES.length;
-  // 不用 AbortSignal.timeout：Safari < 16.4 没有它，会直接抛错、连带后面的壁纸加载一起中断
+
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 3000);
   fetch('https://v.api.aa1.cn/api/yiyan/index.php', { signal: ctl.signal })
@@ -324,11 +385,9 @@ function loadQuote() {
     .finally(() => clearTimeout(timer));
 }
 
-/* ---------- 壁纸：预加载后淡入，失败保留渐变底 ---------- */
 function loadWallpaper() {
   const bg = $('#bannerBg');
-  // 先试站点自己的 /wallpaper（worker/index.js 代理必应今日壁纸并缓存），
-  // 失败退回仓库里的本地 wallpaper.jpg，再失败就用渐变底
+
   const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);
   const tryNext = (i) => {
     if (i >= sources.length) { bg.classList.add('loaded'); return; }
@@ -340,7 +399,6 @@ function loadWallpaper() {
   tryNext(0);
 }
 
-/* ---------- 初始化 ---------- */
 document.title = `${SITE_CONFIG.title} - 个人收藏的常用网站导航`;
 $('#versionText').textContent = `v${SITE_CONFIG.version}`;
 $('#year').textContent = String(new Date().getFullYear());

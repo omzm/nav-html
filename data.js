@@ -1,13 +1,3 @@
-// ============================================================
-//  收藏夹数据文件 —— 以后增删链接改这里就行，改完推送即生效
-//
-//  公开分类：直接照下面的格式加一条 { title, url, desc, icon }
-//    - icon 可留空（自动抓网站图标）；填图片 URL 就用那个图标
-//    - desc 可留空
-//  私密分类：不在这里明文存放，见文件末尾的 SECRET_DATA（编码存放，
-//    搜索框输入「开门」显示、输入「关门」隐藏；这只是暗号门，不是真加密）
-// ============================================================
-
 const NAV_DATA = [
   {
     "name": "论坛",
@@ -461,17 +451,34 @@ const NAV_DATA = [
   }
 ];
 
-// 私密分类（整段 JSON 经 XOR+Base64 编码，解码逻辑在 app.js 的 decodeSecret）
 const SECRET_DATA = "IABZFRoWHllBWZLh65zc+p7z7JPa01lXWRIYFBVZQVlHCA0cWw9GJ1lKTENKT0hCSUpDSklIJ1lbGBcaCAhGJ1kSGBQVJ1lbDRIeDDkUA0YnWUtbS1tKS0lPW0pLSU8nWVsNHgkIEhQVRidZSlVKJ1lbAxYXFQhGJ1kTDw8LQVRUDAwMVQxIVRQJHFRJS0tLVAgNHCdZWwtWEh9GJ1lOSkxJJ1lbDBIfDxNGJ1lJS0snWVsTHhIcEw9GJ1lJS0snWUVHCxoPE1sfRidZNkNMTlVMQ0pCW0pLSUhVSUJNT0NPM0pPQ1VJSkNKGFZNSFVCTk1LSFtLVkpKTlVDQ0NISUxWTk9VTUNJT0tNVkpKTlVDQ0NISUxWSklKVUJLS0pCTy1PQ0pVTU5JQ01PGEtWTUxVSUpMTENDW05KVUJCTUlOSFZKSUpVQktLSkJPW0pKTlVDQ0NISUxWSklKVUJLS0pCTxNMSUxVT0JCQ09PGE1IVUNCSUtMT1tLW0pKTlVDQ0NISUxbTk9VTUNJT0tNW0pKTlVDQ0NISUxbSklKVUJLS0pCTw1PSkJVTUxCT0w4QkJKVU1MS0lJTFtCTUNVTUpPS0xDW0JIQlVNTEhCTE9bSktJSFVJQk1PQ09bQ0xOVUxDSkJbSktJSFVJQk1PQ08BNkpPQ1VJSkNKW09JSFVMS0NMGFZJQ1VNTklIS0lbS1ZOSlVCSElJQkxbSU1VS0hLSktPVk5KVUJISUlCTVtOTFVCT09KTU8NT0pCVU1MQk9MGEtbSElVS09KQkxKW0lIVUlMQkJCTltOQ1VLS0NKSkJbTkpVQkhJSUJNW05DVUtLQ0pKQhNMSUxVT0JCQ09PGElDVU1OSUhLSVtLW05KVUJISUlCTFZJTlVCTU1KT0NbTkpVQkhJSUJNVk5MVUJPT0pNSC1PQ0pVTU5JQ01PGEtWSEpVQkxDS0pOVklIVUlMQkJCTlZOTFVCT09KTUhWTkpVQkhJSUJNVk5MVUJPT0pNTzNKT0NVSUpDSgEnWVsLVhIfRidZTkpMSCdZRUdUCxoPE0VHCxoPE1sfRidZNkxPQlVIT0tDSUNbSENCVUlITU8aSEpVQkxDS0pOW0hKVUJMQ0tKTltLW0tbSlZISlVCTENLSk5WSEpVQkxDS0pOLUlNT1VNTktLTkg4TEpNVUtKQkxITVtKTUJVQkhKSkxJW01ISlVIT0pCTklbTUhVQk5NS0hbTkpJW01IVUJOTUtIW0hCQ1VMSEhDTFtNSFVCTk1LSFtIS01VTUhMSkNMW0pNTlVCTU5DQkNbSEtNVU1ITEpDTFtJQkpVSENITUxPDU1KVUlNQkNMTBpISlVCTENLSk5bSEpVQkxDS0pOW0tbS1tKVk1IVUJOTUtIW0sNVk1KVUlNQkNMTDhJT0lVTUNKSk5MW0pIS1VNTUlKTFtITUhVT0JPS0JDW0tbTkpJW0sYSk9KVU5IT01CTltLW0lNTFVPS0tKTUlbSklIVU9ITkpIQ1tJTUJVSEpDQ09IW0lNT1VJS0lITUoNQkhVS05NS0lPGkhKVUJMQ0tKTltISlVCTENLSk5bS1tLW0pWSEpVQkxDS0pOW0hKVUJMQ0tKTgE2TkpJW0NITVVJSU5LQk4YVkxCVUhNQk9IT1tLVkpPSFVCS0pLTUNWTU9VTkJOTkJKVkpPSFVCS0pLTUNWSk9IVUJLSktNQyhPSElVTUhLTk1NW05PQ1VPSUlCTkJbTkpJW05PQ1VPSUlCTkIYTEJVSEtOT0xMW0tbSk9IVUJLSktNQ1tNT1VOQk5OQkpbSk9IVUJLSktNQ1tKT0hVQktKS01DCFZNT1VOQk5OQkpbSk9IVUJLSktNQ1ZKT0hVQktKS01DW0pPSFVCS0pLTUMBWxZLVklJSFVDT01KS00YVk9PVUtNTkxLTltLVkxCVUJPTktIQ1tITlVDTEJISEhWTEJVQk9OS0hDW0xCVUJPTktIQwhITlVDTEJISEhbTEJVQk9OS0hDW0xCVUJPTktIQ1tMQlVCT05LSENbTEJVQk9OS0hDVkhOVUNMQkhISFtMQlVCT05LSENWTEJVQk9OS0hDVkhOVUNMQkhISFZMQlVCT05LSENWTEJVQk9OS0hDVkxCVUJPTktIQwEnWVsLVhIfRidZTkpMTydZRUdUCxoPE0VHVAgNHEVZV1kXEhUQCFlBIABZDxIPFx5ZQVkaFQIJFA4PHglZV1kOCRdZQVkTDw8LCEFUVBoVAgkUDg8eCVUPFAtZV1kfHggYWUFZGBcaDh8en8PWk8bXndT0nt/SnOLAkuL9nsvKkvv6SU6e8/tZV1kSGBQVWUEVDhcXBlcAWQ8SDxceWUFZkvz1ktLXkvvhk9XUWVdZDgkXWUFZEw8PC0FUVBMaFFUaEggIEFUYFVQaHB4VD1QJHhxVCxMLRBgUHx5GT0IqOUw3TyxZV1kfHggYWUFZnvTMnvbaWVdZEhgUFVlBFQ4XFwZXAFkPEg8XHllBWRgJDR4IFB0PWVdZDgkXWUFZEw8PCwhBVFQLCE5VGAkNHggUHQ9VDxQLWVdZHx4IGFlBWZPx+Zz5wllXWRIYFBVZQVkTDw8LCEFUVAsITlUYCQ0eCBQdD1UPFAtUVA8THhYeVBIUCElNHBcaCAhUHRoNEhgUFVUIDRxEDUZJS0lNS0pLSVZNS0pCTk4eWQZXAFkPEg8XHllBWRocHhUPCRQODx4JWVdZDgkXWUFZEw8PCwhBVFQaHB4VDwkUDg8eCVUUCRxZV1kfHggYWUFZnv7XnODxnNDiWVdZEhgUFVlBWRMPDwsIQVRUGhweFQ8JFA4PHglVFAkcVB0aDRIYFBVVEhgUWQZXAFkPEg8XHllBWZ7V5p701J3Z3Z7+9pPPwp7x25L75FlXWQ4JF1lBWRMPDwsIQVRUDB4ZT1VOSQsUEB4WFBVVGBhZV1kfHggYWUFZntXmnvTUndndnv72k8/CnvHbkvvkk/H5nPnCk9XZkuP+nef2nvHaWVdZEhgUFVlBWVkGJgYm";
 
-// 站点设置
 const SITE_CONFIG = {
   title: "收藏夹",
-  startDate: "2026-02-16T00:00:00+08:00", // 建站日期（侧边栏运行计时）
-  version: "1.0.16",
+  startDate: "2026-02-16T00:00:00+08:00",
+  version: "1.0.17",
   email: "anchen770@gmail.com",
-  // 每日壁纸：Cloudflare Worker（worker/index.js）实时代理必应今日原图（1920x1080），边缘缓存 1 小时；
-  // 失败（不在 Cloudflare Workers 上 / 必应不通）自动退回仓库里的本地 wallpaper.jpg
+
   wallpaper: "/wallpaper",
   wallpaperFallback: "wallpaper.jpg",
 };
+
+const RAW_FILE_CATS = [
+  {
+    "name": "Rex 模块",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 8l-9-5-9 5v8l9 5 9-5V8z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 8l9 5 9-5M12 13v8\"/></svg>",
+    "files": [
+      { title: "modu.js", desc: "1080P-魔都", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/rex/rex-modu.js" },
+      { title: "360zy.js", desc: "1080P-360", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/rex/rex-360zy.js" },
+      { title: "webox-all.js", desc: "多源合集", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/rex/rex-webox-all.js" }
+    ]
+  },
+  {
+    "name": "分流规则",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h3.5L18 18H21m0 0-2.5-2.5M21 18l-2.5 2.5M4 18h3.5l2-2.4M13 9.5 16.5 6H21m0 0-2.5-2.5M21 6l-2.5 2.5\"/></svg>",
+    "files": [
+      { title: "emby（Surge）", desc: "Emby 域名直连列表", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/rules/surge/emby.list" },
+      { title: "emby（QX）", desc: "Emby 域名直连列表", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/rules/qx/emby.list" }
+    ]
+  }
+];

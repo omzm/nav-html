@@ -8,7 +8,7 @@
 <title>收藏夹 - 个人收藏的常用网站导航</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <script>
-  // 防闪烁：渲染前先定主题（localStorage 有值看它，没值看系统偏好）
+
   (function () {
     try {
       var t = localStorage.getItem('theme');
@@ -20,10 +20,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 移动端抽屉遮罩 -->
+
   <div id="overlay" class="overlay" hidden></div>
 
-  <!-- 侧边栏 -->
   <aside id="sidebar" class="sidebar" aria-label="分类导航">
     <div class="sidebar-head">
       <div class="sidebar-brand">
@@ -42,7 +41,7 @@
   </aside>
 
   <div class="main">
-    <!-- 移动端滚动后出现的顶栏 -->
+
     <div id="mobileBar" class="mobile-bar">
       <div class="mobile-bar-brand">
         <img src="icon.svg" alt="Logo">
@@ -83,7 +82,7 @@
         <button id="exitPrivate" class="private-exit">退出隐私模式</button>
       </div>
 
-      <div id="sections"></div>
+            <div id="sections"></div>
 
       <div id="emptyState" class="empty" hidden>
         <p class="empty-title">没有找到匹配的结果</p>
@@ -102,12 +101,11 @@
     </footer>
   </div>
 
-  <!-- 主题切换（右下，返回顶部上方） -->
   <button id="themeToggle" class="fab fab-theme" aria-label="切换主题">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
   </button>
-  <!-- 返回顶部（带滚动进度环） -->
+
   <button id="backTop" class="fab fab-top" aria-label="返回顶部">
     <svg class="ring" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="22" class="ring-bg"/>
