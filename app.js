@@ -6,9 +6,8 @@ let unlocked = false;
 let privateCats = [];
 let activeCat = null;
 let viewMode = 'default';
-let scrollLockUntil = 0;   // 点击分类后的一小段时间内，滚动不改写侧边栏高亮
+let scrollLockUntil = 0;
 
-/* ---------- 图标 ---------- */
 const ALL_ICON = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.75L12 3l9 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.75V20h13V9.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20v-6h5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GLOBE_ICON = '<svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>';
 const EXT_ICON = '<svg class="card-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>';
@@ -17,7 +16,6 @@ const FILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><p
 const LIST_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 6H21M8.5 12H21M8.5 18H21M3.6 6h.01M3.6 12h.01M3.6 18h.01"/></svg>';
 const FOLDER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 
-/* ---------- 工具函数 ---------- */
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -71,8 +69,6 @@ function iconHtml(icon) {
   return '';
 }
 
-// 图标加载失败的处理统一放在 #sections 上（error 不冒泡，用捕获阶段），
-// 卡片里不再写内联 onerror，以后想加严格的 CSP 也不会被挡。
 function cardIconHtml(link) {
   const icon = (link.icon || '').trim();
   if (/^https?:\/\//i.test(icon)) {
@@ -96,7 +92,6 @@ $('#sections').addEventListener('error', (e) => {
   }
 }, true);
 
-/* ---------- 渲染 ---------- */
 function renderNav() {
   const nav = $('#catNav');
   nav.innerHTML = '';
@@ -128,7 +123,6 @@ function setActive(idx) {
   syncNav();
 }
 
-// 根据滚动位置更新侧边栏高亮：取最后一个顶部已经越过阅读线的分类
 function updateActive() {
   if (viewMode !== 'default' || Date.now() < scrollLockUntil) return;
   let idx = null;
@@ -238,11 +232,11 @@ function renderFiles(query) {
   $('#emptyState').hidden = visible > 0;
 }
 
-// animate=false 时不播放淡入动画：搜索每敲一个字都会重渲染，带动画会不停闪烁。
 function renderContent(query, animate = false) {
   $('#sections').classList.toggle('no-anim', !animate);
   if (viewMode === 'files') renderFiles(query); else renderSections(query);
-  requestAnimationFrame(refreshScrollUI);   // 页面高度变了，刷新进度环和侧边栏高亮
+  mountToggle();
+  requestAnimationFrame(refreshScrollUI);
 }
 
 function renderAll(animate = false) {
@@ -250,7 +244,6 @@ function renderAll(animate = false) {
   renderContent($('#searchInput').value, animate);
 }
 
-/* ---------- 视图切换（默认 / 文件） ---------- */
 const toggleEl = document.createElement('div');
 toggleEl.className = 'view-toggle';
 toggleEl.setAttribute('role', 'group');
@@ -261,12 +254,13 @@ toggleEl.innerHTML = `
 toggleEl.querySelectorAll('.view-btn').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.view !== viewMode) setView(b.dataset.view);
 }));
-{
-  // 切换按钮固定放在内容区顶部，不依赖第一个分类标题（搜不到结果时它会消失）
-  const viewBar = document.createElement('div');
-  viewBar.className = 'view-bar';
-  viewBar.appendChild(toggleEl);
-  $('#sections').before(viewBar);
+
+const viewBar = document.createElement('div');
+viewBar.className = 'view-bar';
+$('#sections').before(viewBar);
+function mountToggle() {
+  const head = document.querySelector('#sections .cat-section .cat-head');
+  (head || viewBar).appendChild(toggleEl);
 }
 
 function setView(mode, render = true) {
@@ -279,7 +273,6 @@ function setView(mode, render = true) {
   if (render) renderContent($('#searchInput').value, true);
 }
 
-/* ---------- 搜索 ---------- */
 const searchInput = $('#searchInput');
 let renderTimer = 0;
 
@@ -317,7 +310,7 @@ function unlock() {
   if (unlocked) { toast('隐私模式已处于开启状态', 'warn'); renderContent(''); return; }
   try { privateCats = decodeSecret(); } catch { toast('隐私数据解码失败', 'warn'); renderContent(''); return; }
   unlocked = true;
-  setView('default', false);   // 隐私分类只在默认视图里显示，文件视图下先切回来
+  setView('default', false);
   $('#privateBanner').hidden = false;
   renderAll(true);
   toast('隐私模式已开启');
@@ -325,7 +318,7 @@ function unlock() {
   setTimeout(() => document.getElementById(`cat-${firstPriv}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
 }
 function lock() {
-  // 输入框已被清空：即使状态没变，也要把被「关」「开」等中间字符过滤过的内容恢复
+
   if (!unlocked) { renderContent(''); return; }
   unlocked = false;
   privateCats = [];
@@ -354,7 +347,7 @@ searchInput.addEventListener('input', () => {
     lock();
     return;
   }
-  scheduleRender();   // 防抖：连续输入时只渲染最后一次
+  scheduleRender();
 });
 $('#searchClear').addEventListener('click', () => {
   clearSearch();
@@ -363,7 +356,7 @@ $('#searchClear').addEventListener('click', () => {
 searchInput.addEventListener('keydown', (e) => {
   if (e.isComposing || e.keyCode === 229) return;
   if (e.key === 'Enter' && searchInput.value.trim()) {
-    if (renderTimer) flushRender();   // 防抖还没触发时，先渲染出最新结果再打开第一个
+    if (renderTimer) flushRender();
     document.querySelector('#sections .card')?.click();
   } else if (e.key === 'Escape' && searchInput.value) {
     clearSearch();
@@ -379,7 +372,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ---------- 侧边栏（手机抽屉） ---------- */
 let sidebarOpener = null;
 function openSidebar(e) {
   sidebarOpener = (e && e.currentTarget) || document.activeElement;
@@ -393,7 +385,7 @@ function closeSidebar() {
   $('#sidebar').classList.remove('open');
   $('#overlay').hidden = true;
   document.body.style.overflow = '';
-  // 关闭后把焦点还给打开它的按钮（按钮不可见时不还，比如窗口被拉宽到桌面布局）
+
   if (wasOpen && sidebarOpener && sidebarOpener.isConnected && sidebarOpener.getClientRects().length) {
     sidebarOpener.focus({ preventScroll: true });
   }
@@ -404,20 +396,18 @@ $('#sidebarClose').addEventListener('click', closeSidebar);
 $('#overlay').addEventListener('click', closeSidebar);
 onMedia(window.matchMedia('(min-width: 1024px)'), (e) => { if (e.matches) closeSidebar(); });
 
-/* ---------- 主题 ---------- */
 $('#themeToggle').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch {  }
 });
-// 没手动选过主题时，跟随系统深浅色的实时变化
+
 onMedia(window.matchMedia('(prefers-color-scheme: dark)'), (e) => {
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch {  }
   if (!saved) document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
 });
 
-/* ---------- 滚动：进度环 / 顶部栏 / 侧边栏高亮 ---------- */
 const ring = $('#ringFg');
 const mobileBar = $('#mobileBar');
 const pageHeader = $('#pageHeader');
@@ -456,7 +446,6 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-/* ---------- 运行时长 / 一言 / 壁纸 ---------- */
 function tickUptime() {
   const diff = Math.max(0, Date.now() - new Date(SITE_CONFIG.startDate).getTime());
   const d = Math.floor(diff / 86400000);
@@ -503,7 +492,6 @@ function loadWallpaper() {
   tryNext(0);
 }
 
-/* ---------- 启动 ---------- */
 document.title = `${SITE_CONFIG.title} - 个人收藏的常用网站导航`;
 {
   const year = String(new Date().getFullYear());
