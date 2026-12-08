@@ -146,6 +146,12 @@ const NAV_DATA = [
         "url": "https://www.speedtest.cn",
         "desc": "测速网提供网络速度、延迟和稳定性测试，适合想了解网络质量的个人用户。",
         "icon": null
+      },
+      {
+        "title": "Surge Modules",
+        "url": "https://son.zhiaon.top",
+        "desc": "一个独立的 Surge 模块索引平台：浏览、搜索、收藏与分发模块，查看原始配置与版本记录。",
+        "icon": ""
       }
     ]
   },
