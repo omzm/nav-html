@@ -35,7 +35,7 @@ const NAV_DATA = [
       },
       {
         "title": "NodeLoc",
-        "url": "https://nodeloc.cc",
+        "url": "https://nodeloc.com",
         "desc": "自由、平等、友好、开放、有趣的交流社区",
         "icon": null
       },
