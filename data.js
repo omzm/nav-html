@@ -152,6 +152,12 @@ const NAV_DATA = [
         "url": "https://son.zhiaon.top",
         "desc": "一个独立的 Surge 模块索引平台：浏览、搜索、收藏与分发模块，查看原始配置与版本记录。",
         "icon": ""
+      },
+      {
+        "title": "Argus · 快速、现代、信息丰富的 Windows 任务管理器",
+        "url": "https://argustask.com",
+        "desc": "Argus 是开源的 Windows 任务管理器：原生 GPU 绘制界面，曲线随刷新率流动，可查端口、文件占用、每进程磁盘读写、磁盘健康和最近 30 天的历史。",
+        "icon": ""
       }
     ]
   },
