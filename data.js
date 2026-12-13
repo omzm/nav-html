@@ -158,6 +158,12 @@ const NAV_DATA = [
         "url": "https://argustask.com",
         "desc": "Argus 是开源的 Windows 任务管理器：原生 GPU 绘制界面，曲线随刷新率流动，可查端口、文件占用、每进程磁盘读写、磁盘健康和最近 30 天的历史。",
         "icon": ""
+      },
+      {
+        "title": "加速站",
+        "url": "https://fast1.fly",
+        "desc": "网络加速服务，可管理加速地址与出口节点",
+        "icon": ""
       }
     ]
   },
