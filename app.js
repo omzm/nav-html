@@ -417,6 +417,32 @@ function closeSidebar() {
 }
 document.querySelectorAll('[data-open-sidebar]').forEach((b) => b.addEventListener('click', openSidebar));
 $('#sidebarClose').addEventListener('click', closeSidebar);
+// 抽屉左滑关闭
+{
+  const sb = $('#sidebar');
+  let sx = 0, sy = 0, dx = 0, tracking = false;
+  sb.addEventListener('touchstart', (e) => {
+    if (!sb.classList.contains('open') || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true;
+  }, { passive: true });
+  sb.addEventListener('touchmove', (e) => {
+    if (!tracking) return;
+    dx = e.touches[0].clientX - sx;
+    const dy = e.touches[0].clientY - sy;
+    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) { tracking = false; sb.style.translate = ''; return; }
+    if (dx < 0) { sb.style.transition = 'none'; sb.style.translate = dx + 'px 0'; }
+  }, { passive: true });
+  const endSwipe = () => {
+    if (!tracking) return;
+    tracking = false;
+    sb.style.transition = ''; sb.style.translate = '';
+    if (dx < -60) closeSidebar();
+    dx = 0;
+  };
+  sb.addEventListener('touchend', endSwipe);
+  sb.addEventListener('touchcancel', endSwipe);
+}
+
 $('#overlay').addEventListener('click', closeSidebar);
 onMedia(window.matchMedia('(min-width: 1024px)'), (e) => { if (e.matches) closeSidebar(); });
 
