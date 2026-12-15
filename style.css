@@ -21,18 +21,18 @@
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111827;
-  --surface: #1f2937;
-  --surface-soft: rgba(31, 41, 55, 0.5);
-  --surface-95: rgba(17, 24, 39, 0.95);
-  --head-bg: rgba(31, 41, 55, 0.5);
-  --border: rgba(55, 65, 81, 0.5);
-  --border-strong: rgba(107, 114, 128, 0.5);
+  --bg: #000000;
+  --surface: #121212;
+  --surface-soft: rgba(18, 18, 18, 0.5);
+  --surface-95: rgba(0, 0, 0, 0.95);
+  --head-bg: rgba(18, 18, 18, 0.5);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
   --text: #f3f4f6;
   --text-2: #d1d5db;
   --text-3: #9ca3af;
   --text-4: #6b7280;
-  --hover: rgba(31, 41, 55, 0.5);
+  --hover: rgba(255, 255, 255, 0.06);
   --accent: #60a5fa;
   --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
   --amber-bg: rgba(120, 53, 15, 0.2);
@@ -119,6 +119,7 @@ html[data-theme="dark"] svg[data-mono] { filter: invert(0.88); }
 .mobile-bar-brand img { width: 28px; height: 28px; border-radius: 8px; }
 
 .banner { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); isolation: isolate; background: linear-gradient(135deg, #60a5fa, #4f46e5); }
+html[data-theme="dark"] .banner { background: linear-gradient(135deg, #1a1a1a, #000000); }
 .banner-bg {
   position: absolute; inset: 0; z-index: -2;
   background-size: cover; background-position: center;
@@ -278,6 +279,7 @@ html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0
   animation: fade-in 0.25s ease both;
 }
 .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
+html[data-theme="dark"] .toast { background: rgba(18, 18, 18, 0.92); border: 1px solid var(--border); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
