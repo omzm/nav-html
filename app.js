@@ -27,6 +27,8 @@ function domainOf(url) { try { return new URL(url).hostname; } catch { return ''
 function onMedia(mq, fn) {
   if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn);
 }
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function scrollBehavior() { return reducedMotion.matches ? 'auto' : 'smooth'; }
 
 let toastTimer;
 
@@ -132,6 +134,10 @@ function updateActive() {
   setActive(idx);
 }
 
+function announceResults(visible, q, unit) {
+  $('#searchStatus').textContent = q ? `找到 ${visible} 个${unit}` : '';
+}
+
 function renderSections(query) {
   const wrap = $('#sections');
   wrap.innerHTML = '';
@@ -172,6 +178,7 @@ function renderSections(query) {
     wrap.appendChild(sec);
   });
   $('#emptyState').hidden = visible > 0;
+  announceResults(visible, q, '链接');
 }
 
 async function copyLink(url, title) {
@@ -230,6 +237,7 @@ function renderFiles(query) {
     wrap.appendChild(sec);
   });
   $('#emptyState').hidden = visible > 0;
+  announceResults(visible, q, '文件');
 }
 
 function renderContent(query, animate = false) {
@@ -299,9 +307,9 @@ function selectCategory(idx) {
   closeSidebar();
   requestAnimationFrame(() => {
     if (idx === null) {
-      $('#pageHeader').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('#pageHeader').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     } else {
-      document.getElementById(`cat-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById(`cat-${idx}`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }
   });
 }
@@ -315,7 +323,7 @@ function unlock() {
   renderAll(true);
   toast('隐私模式已开启');
   const firstPriv = NAV_DATA.length;
-  setTimeout(() => document.getElementById(`cat-${firstPriv}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+  setTimeout(() => document.getElementById(`cat-${firstPriv}`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' }), 350);
 }
 function lock() {
 
@@ -373,18 +381,34 @@ document.addEventListener('keydown', (e) => {
 });
 
 let sidebarOpener = null;
+const sidebarBackground = () => [$('.main'), $('#themeToggle'), $('#backTop')].filter(Boolean);
+function setSidebarBackgroundInert(on) {
+  for (const el of sidebarBackground()) {
+    el.inert = on;
+    if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+  }
+  document.querySelectorAll('[data-open-sidebar]').forEach((b) => {
+    b.setAttribute('aria-controls', 'sidebar');
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+}
 function openSidebar(e) {
   sidebarOpener = (e && e.currentTarget) || document.activeElement;
   $('#sidebar').classList.add('open');
   $('#overlay').hidden = false;
   document.body.style.overflow = 'hidden';
-  $('#sidebarClose').focus({ preventScroll: true });
+  setSidebarBackgroundInert(true);
+  // visibility 过渡开始前 focus 会失效，延两帧等抽屉可见再聚焦
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if ($('#sidebar').classList.contains('open')) $('#sidebarClose').focus({ preventScroll: true });
+  }));
 }
 function closeSidebar() {
   const wasOpen = $('#sidebar').classList.contains('open');
   $('#sidebar').classList.remove('open');
   $('#overlay').hidden = true;
   document.body.style.overflow = '';
+  setSidebarBackgroundInert(false);
 
   if (wasOpen && sidebarOpener && sidebarOpener.isConnected && sidebarOpener.getClientRects().length) {
     sidebarOpener.focus({ preventScroll: true });
@@ -444,7 +468,7 @@ window.addEventListener('scroll', () => {
     requestAnimationFrame(ringLoop);
   }
 }, { passive: true });
-$('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+$('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
 
 function tickUptime() {
   const diff = Math.max(0, Date.now() - new Date(SITE_CONFIG.startDate).getTime());
@@ -483,16 +507,27 @@ function loadWallpaper() {
 
   const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);
   const tryNext = (i) => {
-    if (i >= sources.length) { bg.classList.add('loaded'); return; }
+    if (i >= sources.length) return; // 全部失败时保留 .banner 上的渐变兜底
     const img = new Image();
-    img.onload = () => { bg.style.backgroundImage = `url("${sources[i]}")`; bg.classList.add('loaded'); };
-    img.onerror = () => tryNext(i + 1);
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      if (ok) { bg.style.backgroundImage = `url("${sources[i]}")`; bg.classList.add('loaded'); }
+      else tryNext(i + 1);
+    };
+    const timer = setTimeout(() => finish(false), 4000);
+    img.onload = () => finish(true);
+    img.onerror = () => finish(false);
     img.src = sources[i];
   };
   tryNext(0);
 }
 
 document.title = `${SITE_CONFIG.title} - 个人收藏的常用网站导航`;
+document.querySelectorAll('.site-title').forEach((el) => { el.textContent = SITE_CONFIG.title; });
 {
   const year = String(new Date().getFullYear());
   $('#versionText').textContent = `v${SITE_CONFIG.version} · © ${year}`;

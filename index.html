@@ -48,9 +48,9 @@
     <div id="mobileBar" class="mobile-bar">
       <div class="mobile-bar-brand">
         <img src="icon.svg" alt="">
-        <span>收藏夹</span>
+        <span class="site-title">收藏夹</span>
       </div>
-      <button class="icon-btn" data-open-sidebar aria-label="打开侧边栏">
+      <button class="icon-btn" data-open-sidebar aria-label="打开侧边栏" aria-controls="sidebar" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -59,11 +59,11 @@
       <div class="banner-bg" id="bannerBg"></div>
       <div class="banner-inner">
         <div class="banner-menu-row only-mobile">
-          <button class="icon-btn icon-btn-white" data-open-sidebar aria-label="打开侧边栏">
+          <button class="icon-btn icon-btn-white" data-open-sidebar aria-label="打开侧边栏" aria-controls="sidebar" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
-        <h1>收藏夹</h1>
+        <h1 class="site-title">收藏夹</h1>
         <div class="search-wrap">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           <input id="searchInput" type="text" placeholder="搜索..." aria-label="搜索链接" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -85,6 +85,7 @@
         <button id="exitPrivate" class="private-exit">退出隐私模式</button>
       </div>
 
+            <p id="searchStatus" class="sr-only" aria-live="polite"></p>
             <div id="sections"></div>
 
       <div id="emptyState" class="empty" hidden>
@@ -99,7 +100,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
         </a>
       </p>
-      <p>© <span id="year"></span> 收藏夹</p>
+      <p>© <span id="year"></span> <span class="site-title">收藏夹</span></p>
       <p id="busuanzi_container_site_pv" style="display:none"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>本站总访问量 <span id="busuanzi_value_site_pv"></span> 次</p>
     </footer>
   </div>
