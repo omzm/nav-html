@@ -251,10 +251,11 @@ html[data-theme="dark"] .card-icon.file-icon { background: var(--bg); }
   background: var(--surface-soft);
   padding: 20px 16px 24px; text-align: center;
   font-size: 13px; color: var(--text-3);
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 6px;
 }
-.footer a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; vertical-align: middle; margin-left: 2px; }
-.footer a svg { width: 16px; height: 16px; }
+.footer p { line-height: 1.5; }
+.footer a { display: inline-block; margin-left: 6px; padding: 4px; margin-top: -4px; margin-bottom: -4px; vertical-align: -3px; }
+.footer a svg { display: block; width: 16px; height: 16px; }
 .footer a:hover { color: var(--accent); }
 
 .fab {
@@ -263,20 +264,20 @@ html[data-theme="dark"] .card-icon.file-icon { background: var(--bg); }
   background: var(--surface); border: 1px solid var(--border);
   box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   display: flex; align-items: center; justify-content: center;
-  scale: 0.85; opacity: 0.75;
+  scale: 0.92; opacity: 0.75;
   transition: transform 0.25s, background-color 0.25s, scale 0.25s, opacity 0.25s;
 }
-.fab.fab-open { scale: 0.9; opacity: 1; }
+.fab.fab-open { scale: 1; opacity: 1; }
 .fab:active { transform: scale(0.9); }
-.fab-log { bottom: calc(122px + env(safe-area-inset-bottom)); transform-origin: bottom center; }
+.fab-log { bottom: calc(130px + env(safe-area-inset-bottom)); }
 .fab-log svg { width: 22px; height: 22px; color: var(--text-2); }
-.fab-theme { bottom: calc(75px + env(safe-area-inset-bottom)); transform-origin: bottom center; }
+.fab-theme { bottom: calc(78px + env(safe-area-inset-bottom)); }
 .fab-theme svg { width: 24px; height: 24px; position: absolute; transition: opacity 0.3s, transform 0.3s; }
 .icon-sun { color: #f59e0b; }
 .icon-moon { color: var(--text-2); }
 html[data-theme="light"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0); }
 html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0); }
-.fab-top { bottom: calc(28px + env(safe-area-inset-bottom)); transform-origin: bottom center; }
+.fab-top { bottom: calc(26px + env(safe-area-inset-bottom)); }
 .fab-top .ring { position: absolute; inset: -1px; width: 48px; height: 48px; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 2.5; }
 .ring-bg { stroke: var(--border); }
