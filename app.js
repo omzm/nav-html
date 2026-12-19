@@ -138,6 +138,12 @@ function announceResults(visible, q, unit) {
   $('#searchStatus').textContent = q ? `找到 ${visible} 个${unit}` : '';
 }
 
+function setEmpty(visible, query) {
+  $('#emptyState').hidden = visible > 0;
+  const q = (query || '').trim();
+  $('.empty-title').textContent = q ? `没有找到「${q}」相关的结果` : '没有找到匹配的结果';
+}
+
 function renderSections(query) {
   const wrap = $('#sections');
   wrap.innerHTML = '';
@@ -165,6 +171,7 @@ function renderSections(query) {
       a.href = link.url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
+      a.title = link.desc ? `${link.title} — ${link.desc}` : link.title;
       a.innerHTML = `
         <div class="card-row">
           <div class="card-icon">${cardIconHtml(link)}</div>
@@ -177,7 +184,7 @@ function renderSections(query) {
     }
     wrap.appendChild(sec);
   });
-  $('#emptyState').hidden = visible > 0;
+  setEmpty(visible, query);
   announceResults(visible, q, '链接');
 }
 
@@ -222,6 +229,7 @@ function renderFiles(query) {
       const a = document.createElement('a');
       a.className = 'card';
       a.href = f.url;
+      a.title = f.desc ? `${f.title} — ${f.desc}` : f.title;
       a.addEventListener('click', (e) => { e.preventDefault(); copyLink(f.url, f.title); });
       a.innerHTML = `
         <div class="card-row">
@@ -236,7 +244,7 @@ function renderFiles(query) {
     }
     wrap.appendChild(sec);
   });
-  $('#emptyState').hidden = visible > 0;
+  setEmpty(visible, query);
   announceResults(visible, q, '文件');
 }
 

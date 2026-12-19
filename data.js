@@ -84,7 +84,7 @@ const NAV_DATA = [
       {
         "title": "Grok",
         "url": "https://grok.com",
-        "desc": "专门搜索",
+        "desc": "xAI 推出的 AI 助手，擅长联网搜索",
         "icon": null
       },
       {
@@ -138,7 +138,7 @@ const NAV_DATA = [
       {
         "title": "华为云",
         "url": "https://www.huaweicloud.com",
-        "desc": "华为云",
+        "desc": "华为云服务器与云产品",
         "icon": null
       },
       {
@@ -162,7 +162,7 @@ const NAV_DATA = [
       {
         "title": "Zeabur",
         "url": "https://zeabur.com",
-        "desc": "服务器",
+        "desc": "一键部署的应用托管平台",
         "icon": null
       },
       {
@@ -229,7 +229,7 @@ const NAV_DATA = [
         "title": "加速站",
         "url": "https://fast1.fly",
         "desc": "网络加速服务，可管理加速地址与出口节点",
-        "icon": ""
+        "icon": null
       },
       {
         "title": "Lumiproxy",
@@ -241,7 +241,7 @@ const NAV_DATA = [
         "title": "Surge Modules",
         "url": "https://son.zhiaon.top",
         "desc": "一个独立的 Surge 模块索引平台：浏览、搜索、收藏与分发模块，查看原始配置与版本记录。",
-        "icon": ""
+        "icon": null
       },
       {
         "title": "油猴脚本",
@@ -280,9 +280,9 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "design",
+        "title": "Semi Design",
         "url": "https://semi.design/zh-CN",
-        "desc": "网站UI",
+        "desc": "Semi Design 组件库与设计系统",
         "icon": null
       },
       {
@@ -298,10 +298,10 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "Argus · 快速、现代、信息丰富的 Windows 任务管理器",
+        "title": "Argus",
         "url": "https://argustask.com",
         "desc": "Argus 是开源的 Windows 任务管理器：原生 GPU 绘制界面，曲线随刷新率流动，可查端口、文件占用、每进程磁盘读写、磁盘健康和最近 30 天的历史。",
-        "icon": ""
+        "icon": null
       }
     ]
   },
@@ -377,9 +377,9 @@ const NAV_DATA = [
       },
       {
         "title": "乐蛙影视站",
-        "url": "https://fp.taotu.ink/",
+        "url": "https://fp.taotu.ink",
         "desc": "私人流媒体管理中心",
-        "icon": ""
+        "icon": null
       },
       {
         "title": "云漫",
@@ -480,7 +480,7 @@ const SECRET_DATA = "IABZFRoWHllBWZLh65zc+p7z7JPa01lXWRIYFBVZQVlHCA0cWw9GJ1lKTEN
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00",
-  version: "1.0.24",
+  version: "1.0.26",
   email: "anchen770@gmail.com",
 
   wallpaper: "/wallpaper",

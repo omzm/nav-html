@@ -1,6 +1,6 @@
 # 收藏夹
 
-一个纯 **HTML / CSS / JavaScript** 写的个人导航页：无框架、无构建、无后端、无数据库，打开即用，改一个数据文件就能增删链接。
+一个纯 **HTML / CSS / JavaScript** 写的个人导航页：无框架、无构建、无数据库，打开即用，改一个数据文件就能增删链接。
 
 ## 功能
 
@@ -24,6 +24,8 @@
 | `robots.txt` | 爬虫规则（允许全部抓取） |
 | `wallpaper.jpg` | 壁纸兜底图（日常壁纸见下文） |
 | `worker/index.js` | Cloudflare Worker：`/wallpaper` 返回必应今日壁纸，其余请求交给静态文件（见下文） |
+| `scripts/validate-data.mjs` | 数据校验脚本，检查 data.js 的标题、URL、重复项等，运行 `node scripts/validate-data.mjs` |
+| `.github/workflows/validate.yml` | 推送和 PR 时自动运行数据校验 |
 | `wrangler.jsonc`、`.assetsignore` | Cloudflare 部署配置：站点根目录作静态资源，哪些文件不公开 |
 
 ## 怎么改链接
