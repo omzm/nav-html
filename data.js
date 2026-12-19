@@ -480,7 +480,7 @@ const SECRET_DATA = "IABZFRoWHllBWZLh65zc+p7z7JPa01lXWRIYFBVZQVlHCA0cWw9GJ1lKTEN
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00",
-  version: "1.0.26",
+  version: "1.0.27",
   email: "anchen770@gmail.com",
 
   wallpaper: "/wallpaper",

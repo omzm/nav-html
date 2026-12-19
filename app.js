@@ -537,6 +537,7 @@ function loadQuote() {
 }
 
 function loadWallpaper() {
+  if (navigator.connection && navigator.connection.saveData) return; // 省流量模式：保留渐变底色，不加载壁纸
   const bg = $('#bannerBg');
 
   const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);

@@ -61,7 +61,6 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   width: 256px; height: 100dvh;
   display: flex; flex-direction: column;
   background: var(--surface-95);
-  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
   border-right: 1px solid var(--border);
   transition: translate 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.3s;
 }
