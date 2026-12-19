@@ -196,7 +196,7 @@ html[data-theme="dark"] .search-icon, html[data-theme="dark"] .search-clear { co
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .cat-head { display: flex; align-items: center; gap: 3px; margin-bottom: 14px; }
 .cat-head-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-3); }
-.cat-head-icon svg { width: 16px; height: 16px; }
+.cat-head-icon svg { width: 16px; height: 16px; stroke-width: 2.2; }
 .cat-head-icon .emoji { font-size: 15px; }
 .cat-head h2 { font-size: 15px; font-weight: 700; color: var(--text-2); }
 .cat-head p { font-size: 12px; color: var(--text-3); }
