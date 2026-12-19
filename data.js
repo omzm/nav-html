@@ -480,12 +480,16 @@ const SECRET_DATA = "IABZFRoWHllBWZLh65zc+p7z7JPa01lXWRIYFBVZQVlHCA0cWw9GJ1lKTEN
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00",
-  version: "1.0.27",
+  version: "1.1.0",
   email: "anchen770@gmail.com",
 
   wallpaper: "/wallpaper",
   wallpaperFallback: "wallpaper.jpg",
 };
+
+const CHANGELOG = [
+  { version: "1.1.0", date: "2026-12-20", items: ["卡片悬停/长按弹出浮层显示完整描述", "新增更新日志悬浮球", "悬浮球默认缩小，点击放大、0.5 秒缩回，滑到底部停在页脚上边线", "性能优化：侧边栏去毛玻璃、图标预连接、静态文件缓存一天、省流量模式不加载壁纸", "刘海屏与横屏安全区适配", "深色模式图标加浅底、搜索快捷键标签压暗", "搜索无结果提示带关键词", "无 JavaScript 时显示提示"] },
+];
 
 const RAW_FILE_CATS = [
   {

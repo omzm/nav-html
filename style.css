@@ -263,21 +263,52 @@ html[data-theme="dark"] .card-icon.file-icon { background: var(--bg); }
   background: var(--surface); border: 1px solid var(--border);
   box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   display: flex; align-items: center; justify-content: center;
-  transition: transform 0.25s, background-color 0.25s;
+  scale: 0.85; opacity: 0.75;
+  transition: transform 0.25s, background-color 0.25s, scale 0.25s, opacity 0.25s;
 }
+.fab.fab-open { scale: 0.9; opacity: 1; }
 .fab:active { transform: scale(0.9); }
-.fab-theme { bottom: calc(88px + env(safe-area-inset-bottom)); }
+.fab-log { bottom: calc(122px + env(safe-area-inset-bottom)); transform-origin: bottom center; }
+.fab-log svg { width: 22px; height: 22px; color: var(--text-2); }
+.fab-theme { bottom: calc(75px + env(safe-area-inset-bottom)); transform-origin: bottom center; }
 .fab-theme svg { width: 24px; height: 24px; position: absolute; transition: opacity 0.3s, transform 0.3s; }
 .icon-sun { color: #f59e0b; }
 .icon-moon { color: var(--text-2); }
 html[data-theme="light"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0); }
 html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0); }
-.fab-top { bottom: calc(28px + env(safe-area-inset-bottom)); }
+.fab-top { bottom: calc(28px + env(safe-area-inset-bottom)); transform-origin: bottom center; }
 .fab-top .ring { position: absolute; inset: -1px; width: 48px; height: 48px; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 2.5; }
 .ring-bg { stroke: var(--border); }
 .ring-fg { stroke: var(--accent); stroke-linecap: round; }
 .fab-top .arrow { width: 20px; height: 20px; color: var(--text-2); }
+.desc-tip {
+  position: fixed; z-index: 55; max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 12px; border-radius: 10px;
+  background: rgba(17, 24, 39, 0.94); color: #f9fafb;
+  font-size: 13px; line-height: 1.55; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  pointer-events: none; animation: fade-in 0.15s ease both;
+}
+html[data-theme="dark"] .desc-tip { background: rgba(40, 40, 40, 0.96); border: 1px solid var(--border); }
+.desc-tip .tip-title { font-weight: 600; margin-bottom: 2px; }
+.log-modal { position: fixed; inset: 0; z-index: 65; }
+.log-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+.log-panel {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: min(440px, calc(100vw - 32px)); max-height: min(70dvh, 560px);
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: fade-in 0.2s ease both;
+}
+.log-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; }
+.log-head h2 { font-size: 17px; font-weight: 600; }
+.log-close { width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; color: var(--text-3); background: var(--surface-soft); }
+.log-body { overflow-y: auto; padding: 0 18px 18px; }
+.log-item { padding: 10px 0; border-top: 1px solid var(--border); }
+.log-item:first-child { border-top: none; }
+.log-ver { font-size: 13px; font-weight: 600; color: var(--accent); }
+.log-date { font-size: 12px; color: var(--text-4); margin-left: 6px; }
+.log-item ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
 .toast {
   position: fixed; left: 50%; bottom: 96px; translate: -50% 0; z-index: 60;
   display: flex; align-items: center; gap: 8px;

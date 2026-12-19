@@ -171,7 +171,8 @@ function renderSections(query) {
       a.href = link.url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.title = link.desc ? `${link.title} — ${link.desc}` : link.title;
+      a.dataset.tipTitle = link.title;
+      a.dataset.tipDesc = link.desc || '';
       a.innerHTML = `
         <div class="card-row">
           <div class="card-icon">${cardIconHtml(link)}</div>
@@ -229,7 +230,8 @@ function renderFiles(query) {
       const a = document.createElement('a');
       a.className = 'card';
       a.href = f.url;
-      a.title = f.desc ? `${f.title} — ${f.desc}` : f.title;
+      a.dataset.tipTitle = f.title;
+      a.dataset.tipDesc = f.desc || '';
       a.addEventListener('click', (e) => { e.preventDefault(); copyLink(f.url, f.title); });
       a.innerHTML = `
         <div class="card-row">
@@ -467,6 +469,10 @@ onMedia(window.matchMedia('(prefers-color-scheme: dark)'), (e) => {
 });
 
 const ring = $('#ringFg');
+const footerEl = $('.footer');
+const fabTheme = $('#themeToggle');
+const fabTop = $('#backTop');
+const fabLog = $('#changelogBtn');
 const mobileBar = $('#mobileBar');
 const pageHeader = $('#pageHeader');
 const CIRC = 2 * Math.PI * 22;
@@ -477,6 +483,12 @@ function refreshScrollUI() {
   const y = window.scrollY;
   const max = document.documentElement.scrollHeight - innerHeight;
   ring.style.strokeDashoffset = String(CIRC * (1 - (max > 0 ? Math.min(y / max, 1) : 0)));
+  // 悬浮球最低停在页脚上边线：页脚进入视口后把两球整体上推，不压页脚文字
+  const footerTop = footerEl.getBoundingClientRect().top;
+  const lift = Math.max(0, innerHeight - footerTop);
+  fabTheme.style.transform = lift ? `translateY(${-lift}px)` : '';
+  fabTop.style.transform = lift ? `translateY(${-lift}px)` : '';
+  fabLog.style.transform = lift ? `translateY(${-lift}px)` : '';
   mobileBar.classList.toggle('show', y > pageHeader.offsetHeight);
   updateActive();
 }
@@ -503,6 +515,73 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
+
+// 悬浮球默认缩小，点哪个放大哪个，0.5 秒后自动缩回
+const fabs = [fabLog, fabTheme, fabTop];
+const fabTimers = new Map();
+function fabWake(btn) {
+  btn.classList.add('fab-open');
+  clearTimeout(fabTimers.get(btn));
+  fabTimers.set(btn, setTimeout(() => btn.classList.remove('fab-open'), 500));
+}
+fabs.forEach((b) => {
+  b.addEventListener('pointerdown', () => fabWake(b));
+  b.addEventListener('mouseenter', () => fabWake(b));
+});
+
+// 更新日志弹层
+const logModal = $('#logModal');
+function openLog() {
+  $('#logBody').innerHTML = CHANGELOG.map((c) =>
+    `<div class="log-item"><span class="log-ver">v${esc(c.version)}</span><span class="log-date">${esc(c.date)}</span><ul>${c.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`
+  ).join('');
+  logModal.hidden = false;
+}
+function closeLog() { logModal.hidden = true; }
+fabLog.addEventListener('click', openLog);
+$('#logClose').addEventListener('click', closeLog);
+logModal.querySelector('.log-backdrop').addEventListener('click', closeLog);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLog(); });
+
+// 卡片完整描述浮层：桌面悬停、手机长按
+const descTip = $('#descTip');
+let tipTimer = null;
+let longPressFired = false;
+function showTip(card) {
+  const desc = card.dataset.tipDesc;
+  if (!desc) return;
+  descTip.innerHTML = `<div class="tip-title"></div><div class="tip-desc"></div>`;
+  descTip.querySelector('.tip-title').textContent = card.dataset.tipTitle;
+  descTip.querySelector('.tip-desc').textContent = desc;
+  descTip.hidden = false;
+  const r = card.getBoundingClientRect();
+  const tw = descTip.offsetWidth;
+  const th = descTip.offsetHeight;
+  let left = Math.min(Math.max(12, r.left), innerWidth - tw - 12);
+  let top = r.bottom + 8;
+  if (top + th > innerHeight - 12) top = Math.max(12, r.top - th - 8);
+  descTip.style.left = `${left}px`;
+  descTip.style.top = `${top}px`;
+}
+function hideTip() { descTip.hidden = true; }
+document.addEventListener('mouseover', (e) => {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  const card = e.target.closest('.card');
+  if (card) showTip(card); else hideTip();
+});
+document.addEventListener('touchstart', (e) => {
+  const card = e.target.closest('.card');
+  if (!card) { hideTip(); return; }
+  longPressFired = false;
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => { longPressFired = true; showTip(card); }, 450);
+}, { passive: true });
+document.addEventListener('touchend', () => { clearTimeout(tipTimer); if (longPressFired) setTimeout(hideTip, 1600); }, { passive: true });
+document.addEventListener('touchmove', () => { clearTimeout(tipTimer); hideTip(); }, { passive: true });
+document.addEventListener('click', (e) => {
+  if (longPressFired && e.target.closest('.card')) { e.preventDefault(); e.stopPropagation(); longPressFired = false; }
+}, true);
+window.addEventListener('scroll', hideTip, { passive: true });
 
 function tickUptime() {
   const diff = Math.max(0, Date.now() - new Date(SITE_CONFIG.startDate).getTime());
