@@ -509,7 +509,8 @@ const RAW_FILE_CATS = [
     "name": "Surge 模块",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z\"/></svg>",
     "files": [
-      { title: "today-watermark-noad.sgmodule", desc: "今日水印相机去开屏广告", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/surge/today-watermark-noad.sgmodule" }
+      { title: "today-watermark-noad.sgmodule", desc: "今日水印相机去开屏广告", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/surge/today-watermark-noad.sgmodule" },
+      { title: "pdddk.sgmodule", desc: "拼多多打卡（自动获取 CK）", author: "omzm", url: "https://raw.githubusercontent.com/omzm/raw/main/surge/pdddk.sgmodule" }
     ]
   }
 ];
