@@ -10,6 +10,36 @@ const NAV_DATA = [
         "icon": null
       },
       {
+        "title": "LINUX DO",
+        "url": "https://linux.do",
+        "desc": "新的理想型Linux社区",
+        "icon": null
+      },
+      {
+        "title": "NodeSeek",
+        "url": "https://www.nodeseek.com",
+        "desc": "Node服务器交流社区",
+        "icon": null
+      },
+      {
+        "title": "NodeLoc",
+        "url": "https://nodeloc.com",
+        "desc": "自由、平等、友好、开放、有趣的交流社区",
+        "icon": null
+      },
+      {
+        "title": "IDCFlare",
+        "url": "https://idcflare.com",
+        "desc": "idc论坛交流社区",
+        "icon": null
+      },
+      {
+        "title": "吾爱破解",
+        "url": "https://www.52pojie.cn/index.php",
+        "desc": "吾爱破解是交流软件安全、逆向分析与编程技术的社区，适合相关爱好者和开发者学习交流。",
+        "icon": null
+      },
+      {
         "title": "科学刀",
         "url": "https://www.kxdao.org",
         "desc": "开放交流，共享精神，走进科学刀论坛",
@@ -22,189 +52,9 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "吾爱破解",
-        "url": "https://www.52pojie.cn/index.php",
-        "desc": "吾爱破解是交流软件安全、逆向分析与编程技术的社区，适合相关爱好者和开发者学习交流。",
-        "icon": null
-      },
-      {
-        "title": "LINUX DO",
-        "url": "https://linux.do",
-        "desc": "新的理想型Linux社区",
-        "icon": null
-      },
-      {
-        "title": "NodeLoc",
-        "url": "https://nodeloc.com",
-        "desc": "自由、平等、友好、开放、有趣的交流社区",
-        "icon": null
-      },
-      {
-        "title": "NodeSeek",
-        "url": "https://www.nodeseek.com",
-        "desc": "Node服务器交流社区",
-        "icon": null
-      },
-      {
-        "title": "IDCFlare",
-        "url": "https://idcflare.com",
-        "desc": "idc论坛交流社区",
-        "icon": null
-      },
-      {
         "title": "女仆论坛",
         "url": "https://bt.sb",
         "desc": "女仆论坛是供用户交流兴趣话题的网络社区，适合相关爱好者浏览与参与讨论。",
-        "icon": null
-      }
-    ]
-  },
-  {
-    "name": "工具",
-    "icon": "<svg t=\"1781439271157\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6400\" width=\"200\" height=\"200\"><path d=\"M664.21 553.22s-95.19 25.1-161.39 135.87c4.32 0.86 176.1 174.8 176.1 174.8 30.72 29.85 80.91 29.85 111.63 0l44.57-43.27c30.72-29.85 30.72-78.31 0-108.17L664.21 553.22z m77.45 280.81c-7.79 7.35-20.33 7.35-27.69 0L570.75 695.14c-7.79-7.36-7.79-19.47 0-26.83 7.79-7.35 20.33-7.35 27.69 0L741.66 807.2c7.36 6.92 7.36 19.04 0 26.83z m62.74-61.01c-7.79 7.35-20.33 7.35-27.69 0L633.06 634.13c-7.79-7.36-7.79-19.47 0-26.83 7.79-7.35 20.33-7.35 27.69 0l143.22 138.9c8.22 6.92 8.22 19.03 0.43 26.82zM302.49 378.42l116.39 115.96 55.82-54.52-116.39-115.52L386 297.08 230.23 145.64 118.6 253.81l156.2 151.43z\" fill=\"#040000\" p-id=\"6401\"></path><path d=\"M670.27 470.58c4.33 1.3 7.79 2.6 12.12 4.33 20.77 6.49 43.27 8.65 64.47 6.92 39.37-3.46 78.31-19.9 108.17-50.19 35.48-35.05 52.35-83.07 50.19-130.24 0-1.73 0-3.46-0.43-5.19h-77.01l-30.72 30.72-23.37 23.36-23.8 23.8-64.04-16.87-17.31-64.04 23.8-23.8 23.36-23.37 30.72-30.72v-77.01c-1.73 0-4.32-0.43-6.06-0.43-46.29-1.73-93.89 14.71-129.8 50.19-30.29 30.29-47.16 68.8-50.19 108.17-1.73 23.8 0.86 47.59 8.65 70.09 0 0.43 0.43 0.86 0.43 1.73 2.16 7.79 2.6 17.31-6.92 27.26C549.98 407.4 179.18 759.6 179.18 759.6c-30.72 26.4-28.56 75.29 0 104.28 28.99 28.56 77.45 30.29 104.28-0.43 0 0 349.17-369.51 364.31-384.65 7.79-7.79 16.01-9.09 22.5-8.22zM249.71 828.41c-9.95 9.95-25.1 9.95-35.05 0-9.95-9.95-9.95-25.1 0-35.05 9.95-9.95 25.1-9.95 35.05 0a25.955 25.955 0 0 1 0 35.05z\" fill=\"#040000\" p-id=\"6402\"></path></svg>",
-    "links": [
-      {
-        "title": "在线ping",
-        "url": "https://www.itdog.cn/ping",
-        "desc": "多地ping测速工具",
-        "icon": null
-      },
-      {
-        "title": "design",
-        "url": "https://semi.design/zh-CN",
-        "desc": "网站UI",
-        "icon": null
-      },
-      {
-        "title": "油猴脚本",
-        "url": "https://greasyfork.org/zh-CN/scripts",
-        "desc": "浏览器脚本插件库",
-        "icon": null
-      },
-      {
-        "title": "iconfont",
-        "url": "https://www.iconfont.cn",
-        "desc": "阿里巴巴矢量图标库",
-        "icon": null
-      },
-      {
-        "title": "IPPure",
-        "url": "https://ippure.com",
-        "desc": "IPPure 提供 IP 地址查询与纯净度检测，适合需要检查网络出口 IP 状况的用户。",
-        "icon": null
-      },
-      {
-        "title": "DeepLX",
-        "url": "https://api.deeplx.org",
-        "desc": "DeepL翻译API",
-        "icon": null
-      },
-      {
-        "title": "GitHub Hosts",
-        "url": "https://hosts.gitcdn.top",
-        "desc": "Github加速Hosts",
-        "icon": null
-      },
-      {
-        "title": "去水印",
-        "url": "https://inpaintweb.lxfater.com",
-        "desc": "免费在线去水印工具",
-        "icon": null
-      },
-      {
-        "title": "飞鸟办公",
-        "url": "https://www.135tool.cn",
-        "desc": "在线办公工具集合",
-        "icon": null
-      },
-      {
-        "title": "IMPERIAL",
-        "url": "https://imperialb.in",
-        "desc": "在线文本分享工具",
-        "icon": null
-      },
-      {
-        "title": "Lumiproxy",
-        "url": "https://www.lumiproxy.com/zh-hans/online-proxy/proxysite",
-        "desc": "免费在线代理",
-        "icon": null
-      },
-      {
-        "title": "视频转换",
-        "url": "https://www.aconvert.com/cn/video",
-        "desc": "在线视频格式转换",
-        "icon": null
-      },
-      {
-        "title": "PDF24",
-        "url": "https://tools.pdf24.org/zh",
-        "desc": "免费在线PDF工具集",
-        "icon": null
-      },
-      {
-        "title": "测速网",
-        "url": "https://www.speedtest.cn",
-        "desc": "测速网提供网络速度、延迟和稳定性测试，适合想了解网络质量的个人用户。",
-        "icon": null
-      },
-      {
-        "title": "Surge Modules",
-        "url": "https://son.zhiaon.top",
-        "desc": "一个独立的 Surge 模块索引平台：浏览、搜索、收藏与分发模块，查看原始配置与版本记录。",
-        "icon": ""
-      },
-      {
-        "title": "Argus · 快速、现代、信息丰富的 Windows 任务管理器",
-        "url": "https://argustask.com",
-        "desc": "Argus 是开源的 Windows 任务管理器：原生 GPU 绘制界面，曲线随刷新率流动，可查端口、文件占用、每进程磁盘读写、磁盘健康和最近 30 天的历史。",
-        "icon": ""
-      },
-      {
-        "title": "加速站",
-        "url": "https://fast1.fly",
-        "desc": "网络加速服务，可管理加速地址与出口节点",
-        "icon": ""
-      }
-    ]
-  },
-  {
-    "name": "邮箱接码",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 128 128\"\n     width=\"128\" height=\"128\"\n     fill=\"none\">\n  <g stroke=\"#000\" stroke-width=\"3.5\"\n     stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 邮件内容 -->\n    <rect x=\"25\" y=\"15\" width=\"78\" height=\"72\" rx=\"8\"\n          fill=\"#fff\"/>\n    <!-- 邮件图标 -->\n    <rect x=\"34\" y=\"25\" width=\"22\" height=\"16\" rx=\"2\"\n          fill=\"#000\" stroke=\"none\"/>\n    <path d=\"M35 27 L45 35 L55 27\" stroke=\"#fff\"\n          stroke-width=\"2.2\"/>\n    <!-- 邮件文字 -->\n    <path d=\"M64 29 H91 M64 37 H81\"/>\n    <!-- 验证码区域 -->\n    <rect x=\"33\" y=\"47\" width=\"62\" height=\"20\" rx=\"5\"\n          fill=\"#fff\" stroke-width=\"2\"/>\n    <!-- 验证码数字 -->\n    <g fill=\"#000\" stroke=\"none\"\n       font-family=\"Arial, sans-serif\"\n       font-size=\"10\" font-weight=\"bold\"\n       text-anchor=\"middle\">\n      <text x=\"42\" y=\"60\">6</text>\n      <text x=\"51\" y=\"60\">3</text>\n      <text x=\"60\" y=\"60\">7</text>\n      <text x=\"69\" y=\"60\">9</text>\n      <text x=\"78\" y=\"60\">2</text>\n      <text x=\"87\" y=\"60\">1</text>\n    </g>\n    <!-- 信封主体 -->\n    <rect x=\"10\" y=\"43\" width=\"108\" height=\"72\" rx=\"8\"\n          fill=\"#fff\"/>\n    <!-- 信封折线 -->\n    <path d=\"M12 48 L64 84 L116 48\"/>\n    <path d=\"M12 110 L43 82 M116 110 L85 82\"/>\n    <!-- 信封上沿 -->\n    <path d=\"M12 48 L25 39 M103 39 L116 48\"/>\n    <!-- 通知标记 -->\n    <circle cx=\"103\" cy=\"19\" r=\"13\" fill=\"#000\"\n            stroke=\"none\"/>\n    <rect x=\"96\" y=\"14\" width=\"14\" height=\"10\" rx=\"1.5\"\n          stroke=\"#fff\" stroke-width=\"1.8\"/>\n    <path d=\"M97 15 L103 20 L109 15\"\n          stroke=\"#fff\" stroke-width=\"1.8\"/>\n    <!-- 提示线 -->\n    <path d=\"M116 5 L121 1 M120 17 H126 M116 29 L121 33\"/>\n  </g>\n</svg>",
-    "links": [
-      {
-        "title": "duckmail",
-        "url": "https://www.duckmail.sbs",
-        "desc": "临时邮箱（有API）",
-        "icon": null
-      },
-      {
-        "title": "自建临时邮箱",
-        "url": "https://mailweb.anchen.dpdns.org",
-        "desc": "cf 自建",
-        "icon": null
-      },
-      {
-        "title": "5sim",
-        "url": "https://5sim.net",
-        "desc": "手机号接码（可接gpt）",
-        "icon": null
-      },
-      {
-        "title": "豪猪",
-        "url": "https://h5.haozhuma.cn/login.php",
-        "desc": "助力远离营销骚扰",
-        "icon": null
-      },
-      {
-        "title": "临时邮箱",
-        "url": "https://22.do",
-        "desc": "临时邮箱服务",
-        "icon": null
-      },
-      {
-        "title": "DaisySMS",
-        "url": "https://daisysms.com",
-        "desc": "临时手机号接码平台",
         "icon": null
       }
     ]
@@ -226,21 +76,15 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "Grok",
-        "url": "https://grok.com",
-        "desc": "专门搜索",
-        "icon": null
-      },
-      {
-        "title": "Google AI Studio",
-        "url": "https://aistudio.google.com/prompts/new_chat?hl=zh-cn",
-        "desc": "Google AI对话平台",
-        "icon": null
-      },
-      {
         "title": "Gemini",
         "url": "https://gemini.google.com",
         "desc": "谷歌旗下AI哈吉米",
+        "icon": null
+      },
+      {
+        "title": "Grok",
+        "url": "https://grok.com",
+        "desc": "专门搜索",
         "icon": null
       },
       {
@@ -250,15 +94,21 @@ const NAV_DATA = [
         "icon": null
       },
       {
+        "title": "Kimi",
+        "url": "https://www.kimi.com",
+        "desc": "专注于长文本处理，具备多种核心功能，如长文总结、联网搜索和代码编写等",
+        "icon": null
+      },
+      {
         "title": "豆包",
         "url": "https://www.doubao.com/chat",
         "desc": "抖音旗下AI聊天",
         "icon": null
       },
       {
-        "title": "Kimi",
-        "url": "https://www.kimi.com",
-        "desc": "专注于长文本处理，具备多种核心功能，如长文总结、联网搜索和代码编写等",
+        "title": "Google AI Studio",
+        "url": "https://aistudio.google.com/prompts/new_chat?hl=zh-cn",
+        "desc": "Google AI对话平台",
         "icon": null
       },
       {
@@ -282,6 +132,222 @@ const NAV_DATA = [
     ]
   },
   {
+    "name": "服务器",
+    "icon": "<svg t=\"1781439326932\" class=\"icon\" viewBox=\"0 0 1040 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"8454\" width=\"200\" height=\"200\"><path d=\"M953.685695 0H86.749184A86.960734 86.960734 0 0 0 0.000001 86.696296V202.295764a86.960734 86.960734 0 0 0 86.696295 86.696295h866.989399A86.960734 86.960734 0 0 0 1040.381991 202.295764V86.696296A86.960734 86.960734 0 0 0 953.685695 0z m-784.061358 218.003435a73.500794 73.500794 0 1 1 73.500794-73.500794 73.500794 73.500794 0 0 1-73.447906 73.500794zM953.685695 367.517192H86.749184A86.947512 86.947512 0 0 0 0.000001 454.200266v115.599468a86.960734 86.960734 0 0 0 86.696295 86.696296h866.989399a86.960734 86.960734 0 0 0 86.696296-86.696296v-115.599468a86.947512 86.947512 0 0 0-86.696296-86.683074z m-784.061358 217.990213a73.500794 73.500794 0 1 1 73.500794-73.500794 73.500794 73.500794 0 0 1-73.447906 73.500794zM953.685695 735.021163H86.749184A86.947512 86.947512 0 0 0 0.000001 821.717458v115.586246a86.960734 86.960734 0 0 0 86.696295 86.696296h866.989399a86.960734 86.960734 0 0 0 86.696296-86.696296v-115.586246a86.947512 86.947512 0 0 0-86.696296-86.696295z m-784.061358 217.990213a73.500794 73.500794 0 1 1 73.553682-73.514017 73.500794 73.500794 0 0 1-73.500794 73.514017z\" p-id=\"8455\"></path></svg>",
+    "links": [
+      {
+        "title": "华为云",
+        "url": "https://www.huaweicloud.com",
+        "desc": "华为云",
+        "icon": null
+      },
+      {
+        "title": "Cloudflare",
+        "url": "https://dash.cloudflare.com",
+        "desc": "CDN和DNS服务",
+        "icon": null
+      },
+      {
+        "title": "Vercel",
+        "url": "https://vercel.com",
+        "desc": "前端应用部署平台",
+        "icon": null
+      },
+      {
+        "title": "Supabase",
+        "url": "https://supabase.com",
+        "desc": "开源后端一站式开发平台",
+        "icon": null
+      },
+      {
+        "title": "Zeabur",
+        "url": "https://zeabur.com",
+        "desc": "服务器",
+        "icon": null
+      },
+      {
+        "title": "Deno Deploy",
+        "url": "https://dash.deno.com",
+        "desc": "Deno应用部署平台",
+        "icon": null
+      },
+      {
+        "title": "aiven",
+        "url": "https://aiven.io",
+        "desc": "免费数据库",
+        "icon": null
+      },
+      {
+        "title": "Hugging Face",
+        "url": "https://huggingface.co",
+        "desc": "AI模型托管平台",
+        "icon": null
+      },
+      {
+        "title": "Serv00",
+        "url": "https://panel4.serv00.com",
+        "desc": "免费服务器托管",
+        "icon": null
+      },
+      {
+        "title": "彩虹云",
+        "url": "https://www.cccyun.net",
+        "desc": "虚拟主机服务",
+        "icon": null
+      }
+    ]
+  },
+  {
+    "name": "工具",
+    "icon": "<svg t=\"1781439271157\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6400\" width=\"200\" height=\"200\"><path d=\"M664.21 553.22s-95.19 25.1-161.39 135.87c4.32 0.86 176.1 174.8 176.1 174.8 30.72 29.85 80.91 29.85 111.63 0l44.57-43.27c30.72-29.85 30.72-78.31 0-108.17L664.21 553.22z m77.45 280.81c-7.79 7.35-20.33 7.35-27.69 0L570.75 695.14c-7.79-7.36-7.79-19.47 0-26.83 7.79-7.35 20.33-7.35 27.69 0L741.66 807.2c7.36 6.92 7.36 19.04 0 26.83z m62.74-61.01c-7.79 7.35-20.33 7.35-27.69 0L633.06 634.13c-7.79-7.36-7.79-19.47 0-26.83 7.79-7.35 20.33-7.35 27.69 0l143.22 138.9c8.22 6.92 8.22 19.03 0.43 26.82zM302.49 378.42l116.39 115.96 55.82-54.52-116.39-115.52L386 297.08 230.23 145.64 118.6 253.81l156.2 151.43z\" fill=\"#040000\" p-id=\"6401\"></path><path d=\"M670.27 470.58c4.33 1.3 7.79 2.6 12.12 4.33 20.77 6.49 43.27 8.65 64.47 6.92 39.37-3.46 78.31-19.9 108.17-50.19 35.48-35.05 52.35-83.07 50.19-130.24 0-1.73 0-3.46-0.43-5.19h-77.01l-30.72 30.72-23.37 23.36-23.8 23.8-64.04-16.87-17.31-64.04 23.8-23.8 23.36-23.37 30.72-30.72v-77.01c-1.73 0-4.32-0.43-6.06-0.43-46.29-1.73-93.89 14.71-129.8 50.19-30.29 30.29-47.16 68.8-50.19 108.17-1.73 23.8 0.86 47.59 8.65 70.09 0 0.43 0.43 0.86 0.43 1.73 2.16 7.79 2.6 17.31-6.92 27.26C549.98 407.4 179.18 759.6 179.18 759.6c-30.72 26.4-28.56 75.29 0 104.28 28.99 28.56 77.45 30.29 104.28-0.43 0 0 349.17-369.51 364.31-384.65 7.79-7.79 16.01-9.09 22.5-8.22zM249.71 828.41c-9.95 9.95-25.1 9.95-35.05 0-9.95-9.95-9.95-25.1 0-35.05 9.95-9.95 25.1-9.95 35.05 0a25.955 25.955 0 0 1 0 35.05z\" fill=\"#040000\" p-id=\"6402\"></path></svg>",
+    "links": [
+      {
+        "title": "在线ping",
+        "url": "https://www.itdog.cn/ping",
+        "desc": "多地ping测速工具",
+        "icon": null
+      },
+      {
+        "title": "IPPure",
+        "url": "https://ippure.com",
+        "desc": "IPPure 提供 IP 地址查询与纯净度检测，适合需要检查网络出口 IP 状况的用户。",
+        "icon": null
+      },
+      {
+        "title": "测速网",
+        "url": "https://www.speedtest.cn",
+        "desc": "测速网提供网络速度、延迟和稳定性测试，适合想了解网络质量的个人用户。",
+        "icon": null
+      },
+      {
+        "title": "GitHub Hosts",
+        "url": "https://hosts.gitcdn.top",
+        "desc": "Github加速Hosts",
+        "icon": null
+      },
+      {
+        "title": "加速站",
+        "url": "https://fast1.fly",
+        "desc": "网络加速服务，可管理加速地址与出口节点",
+        "icon": ""
+      },
+      {
+        "title": "Lumiproxy",
+        "url": "https://www.lumiproxy.com/zh-hans/online-proxy/proxysite",
+        "desc": "免费在线代理",
+        "icon": null
+      },
+      {
+        "title": "Surge Modules",
+        "url": "https://son.zhiaon.top",
+        "desc": "一个独立的 Surge 模块索引平台：浏览、搜索、收藏与分发模块，查看原始配置与版本记录。",
+        "icon": ""
+      },
+      {
+        "title": "油猴脚本",
+        "url": "https://greasyfork.org/zh-CN/scripts",
+        "desc": "浏览器脚本插件库",
+        "icon": null
+      },
+      {
+        "title": "PDF24",
+        "url": "https://tools.pdf24.org/zh",
+        "desc": "免费在线PDF工具集",
+        "icon": null
+      },
+      {
+        "title": "视频转换",
+        "url": "https://www.aconvert.com/cn/video",
+        "desc": "在线视频格式转换",
+        "icon": null
+      },
+      {
+        "title": "去水印",
+        "url": "https://inpaintweb.lxfater.com",
+        "desc": "免费在线去水印工具",
+        "icon": null
+      },
+      {
+        "title": "飞鸟办公",
+        "url": "https://www.135tool.cn",
+        "desc": "在线办公工具集合",
+        "icon": null
+      },
+      {
+        "title": "iconfont",
+        "url": "https://www.iconfont.cn",
+        "desc": "阿里巴巴矢量图标库",
+        "icon": null
+      },
+      {
+        "title": "design",
+        "url": "https://semi.design/zh-CN",
+        "desc": "网站UI",
+        "icon": null
+      },
+      {
+        "title": "DeepLX",
+        "url": "https://api.deeplx.org",
+        "desc": "DeepL翻译API",
+        "icon": null
+      },
+      {
+        "title": "IMPERIAL",
+        "url": "https://imperialb.in",
+        "desc": "在线文本分享工具",
+        "icon": null
+      },
+      {
+        "title": "Argus · 快速、现代、信息丰富的 Windows 任务管理器",
+        "url": "https://argustask.com",
+        "desc": "Argus 是开源的 Windows 任务管理器：原生 GPU 绘制界面，曲线随刷新率流动，可查端口、文件占用、每进程磁盘读写、磁盘健康和最近 30 天的历史。",
+        "icon": ""
+      }
+    ]
+  },
+  {
+    "name": "邮箱接码",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 128 128\"\n     width=\"128\" height=\"128\"\n     fill=\"none\">\n  <g stroke=\"#000\" stroke-width=\"3.5\"\n     stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 邮件内容 -->\n    <rect x=\"25\" y=\"15\" width=\"78\" height=\"72\" rx=\"8\"\n          fill=\"#fff\"/>\n    <!-- 邮件图标 -->\n    <rect x=\"34\" y=\"25\" width=\"22\" height=\"16\" rx=\"2\"\n          fill=\"#000\" stroke=\"none\"/>\n    <path d=\"M35 27 L45 35 L55 27\" stroke=\"#fff\"\n          stroke-width=\"2.2\"/>\n    <!-- 邮件文字 -->\n    <path d=\"M64 29 H91 M64 37 H81\"/>\n    <!-- 验证码区域 -->\n    <rect x=\"33\" y=\"47\" width=\"62\" height=\"20\" rx=\"5\"\n          fill=\"#fff\" stroke-width=\"2\"/>\n    <!-- 验证码数字 -->\n    <g fill=\"#000\" stroke=\"none\"\n       font-family=\"Arial, sans-serif\"\n       font-size=\"10\" font-weight=\"bold\"\n       text-anchor=\"middle\">\n      <text x=\"42\" y=\"60\">6</text>\n      <text x=\"51\" y=\"60\">3</text>\n      <text x=\"60\" y=\"60\">7</text>\n      <text x=\"69\" y=\"60\">9</text>\n      <text x=\"78\" y=\"60\">2</text>\n      <text x=\"87\" y=\"60\">1</text>\n    </g>\n    <!-- 信封主体 -->\n    <rect x=\"10\" y=\"43\" width=\"108\" height=\"72\" rx=\"8\"\n          fill=\"#fff\"/>\n    <!-- 信封折线 -->\n    <path d=\"M12 48 L64 84 L116 48\"/>\n    <path d=\"M12 110 L43 82 M116 110 L85 82\"/>\n    <!-- 信封上沿 -->\n    <path d=\"M12 48 L25 39 M103 39 L116 48\"/>\n    <!-- 通知标记 -->\n    <circle cx=\"103\" cy=\"19\" r=\"13\" fill=\"#000\"\n            stroke=\"none\"/>\n    <rect x=\"96\" y=\"14\" width=\"14\" height=\"10\" rx=\"1.5\"\n          stroke=\"#fff\" stroke-width=\"1.8\"/>\n    <path d=\"M97 15 L103 20 L109 15\"\n          stroke=\"#fff\" stroke-width=\"1.8\"/>\n    <!-- 提示线 -->\n    <path d=\"M116 5 L121 1 M120 17 H126 M116 29 L121 33\"/>\n  </g>\n</svg>",
+    "links": [
+      {
+        "title": "自建临时邮箱",
+        "url": "https://mailweb.anchen.dpdns.org",
+        "desc": "cf 自建",
+        "icon": null
+      },
+      {
+        "title": "duckmail",
+        "url": "https://www.duckmail.sbs",
+        "desc": "临时邮箱（有API）",
+        "icon": null
+      },
+      {
+        "title": "临时邮箱",
+        "url": "https://22.do",
+        "desc": "临时邮箱服务",
+        "icon": null
+      },
+      {
+        "title": "5sim",
+        "url": "https://5sim.net",
+        "desc": "手机号接码（可接gpt）",
+        "icon": null
+      },
+      {
+        "title": "DaisySMS",
+        "url": "https://daisysms.com",
+        "desc": "临时手机号接码平台",
+        "icon": null
+      },
+      {
+        "title": "豪猪",
+        "url": "https://h5.haozhuma.cn/login.php",
+        "desc": "助力远离营销骚扰",
+        "icon": null
+      }
+    ]
+  },
+  {
     "name": "影音",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"></rect>\n  <polygon points=\"9 10 15 12 9 14\"></polygon>\n</svg>",
     "links": [
@@ -298,21 +364,15 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "皮皮妖",
-        "url": "https://www.pipiyao.cc",
-        "desc": "皮皮妖提供电影、电视剧等影视内容浏览与观看服务，适合想在线追剧和找片的用户。",
-        "icon": null
-      },
-      {
         "title": "爱壹帆",
         "url": "https://iyf.tv",
         "desc": "爱壹帆提供影视剧、综艺和动漫等视频内容，适合喜欢在线观看各类影视作品的用户。",
         "icon": null
       },
       {
-        "title": "云漫",
-        "url": "https://mangayun.com",
-        "desc": "漫画没有广告",
+        "title": "皮皮妖",
+        "url": "https://www.pipiyao.cc",
+        "desc": "皮皮妖提供电影、电视剧等影视内容浏览与观看服务，适合想在线追剧和找片的用户。",
         "icon": null
       },
       {
@@ -320,71 +380,11 @@ const NAV_DATA = [
         "url": "https://fp.taotu.ink/",
         "desc": "私人流媒体管理中心",
         "icon": ""
-      }
-    ]
-  },
-  {
-    "name": "服务器",
-    "icon": "<svg t=\"1781439326932\" class=\"icon\" viewBox=\"0 0 1040 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"8454\" width=\"200\" height=\"200\"><path d=\"M953.685695 0H86.749184A86.960734 86.960734 0 0 0 0.000001 86.696296V202.295764a86.960734 86.960734 0 0 0 86.696295 86.696295h866.989399A86.960734 86.960734 0 0 0 1040.381991 202.295764V86.696296A86.960734 86.960734 0 0 0 953.685695 0z m-784.061358 218.003435a73.500794 73.500794 0 1 1 73.500794-73.500794 73.500794 73.500794 0 0 1-73.447906 73.500794zM953.685695 367.517192H86.749184A86.947512 86.947512 0 0 0 0.000001 454.200266v115.599468a86.960734 86.960734 0 0 0 86.696295 86.696296h866.989399a86.960734 86.960734 0 0 0 86.696296-86.696296v-115.599468a86.947512 86.947512 0 0 0-86.696296-86.683074z m-784.061358 217.990213a73.500794 73.500794 0 1 1 73.500794-73.500794 73.500794 73.500794 0 0 1-73.447906 73.500794zM953.685695 735.021163H86.749184A86.947512 86.947512 0 0 0 0.000001 821.717458v115.586246a86.960734 86.960734 0 0 0 86.696295 86.696296h866.989399a86.960734 86.960734 0 0 0 86.696296-86.696296v-115.586246a86.947512 86.947512 0 0 0-86.696296-86.696295z m-784.061358 217.990213a73.500794 73.500794 0 1 1 73.553682-73.514017 73.500794 73.500794 0 0 1-73.500794 73.514017z\" p-id=\"8455\"></path></svg>",
-    "links": [
-      {
-        "title": "Vercel",
-        "url": "https://vercel.com",
-        "desc": "前端应用部署平台",
-        "icon": null
       },
       {
-        "title": "Zeabur",
-        "url": "https://zeabur.com",
-        "desc": "服务器",
-        "icon": null
-      },
-      {
-        "title": "华为云",
-        "url": "https://www.huaweicloud.com",
-        "desc": "华为云",
-        "icon": null
-      },
-      {
-        "title": "Cloudflare",
-        "url": "https://dash.cloudflare.com",
-        "desc": "CDN和DNS服务",
-        "icon": null
-      },
-      {
-        "title": "aiven",
-        "url": "https://aiven.io",
-        "desc": "免费数据库",
-        "icon": null
-      },
-      {
-        "title": "Hugging Face",
-        "url": "https://huggingface.co",
-        "desc": "AI模型托管平台",
-        "icon": null
-      },
-      {
-        "title": "彩虹云",
-        "url": "https://www.cccyun.net",
-        "desc": "虚拟主机服务",
-        "icon": null
-      },
-      {
-        "title": "Serv00",
-        "url": "https://panel4.serv00.com",
-        "desc": "免费服务器托管",
-        "icon": null
-      },
-      {
-        "title": "Deno Deploy",
-        "url": "https://dash.deno.com",
-        "desc": "Deno应用部署平台",
-        "icon": null
-      },
-      {
-        "title": "Supabase",
-        "url": "https://supabase.com",
-        "desc": "开源后端一站式开发平台",
+        "title": "云漫",
+        "url": "https://mangayun.com",
+        "desc": "漫画没有广告",
         "icon": null
       }
     ]
@@ -394,15 +394,15 @@ const NAV_DATA = [
     "icon": "<svg t=\"1781439357176\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"9496\" width=\"200\" height=\"200\"><path d=\"M256 768h469.333333a170.666667 170.666667 0 1 0-11.562666-340.949333l-32.341334 2.133333-10.752-30.549333A213.418667 213.418667 0 0 0 256 469.333333l0.042667 4.48 0.682666 33.792-32.725333 8.405334A128.085333 128.085333 0 0 0 256 768z m725.333333-170.666667a256 256 0 0 1-256 256H256a213.333333 213.333333 0 0 1-84.266667-409.386666A298.666667 298.666667 0 0 1 739.413333 341.76 256 256 0 0 1 981.333333 597.333333z\" fill=\"#2E2F30\" p-id=\"9497\"></path></svg>",
     "links": [
       {
-        "title": "Filen",
-        "url": "https://app.filen.io",
-        "desc": "加密云存储服务",
-        "icon": null
-      },
-      {
         "title": "坚果云",
         "url": "https://www.jianguoyun.com",
         "desc": "专业的云同步服务",
+        "icon": null
+      },
+      {
+        "title": "Filen",
+        "url": "https://app.filen.io",
+        "desc": "加密云存储服务",
         "icon": null
       },
       {
@@ -418,6 +418,12 @@ const NAV_DATA = [
     "icon": "<svg t=\"1781439380774\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"10644\" width=\"200\" height=\"200\"><path d=\"M512 137.152c206.656 0 374.784 168.128 374.784 374.848S718.656 886.784 512 886.784 137.216 718.656 137.216 512 305.344 137.152 512 137.152m0-64a438.848 438.848 0 1 0 0.128 877.696A438.848 438.848 0 0 0 512 73.152z\" fill=\"#231815\" p-id=\"10645\"></path><path d=\"M512 137.28C539.328 145.408 609.152 270.464 609.152 512c0 243.264-70.784 368.384-96.512 374.848-26.944-6.464-97.792-131.584-97.792-374.848 0-241.536 69.824-366.592 97.152-374.72m0-64.128c-89.024 0-161.152 196.48-161.152 438.848 0 242.304 72.128 438.784 161.152 438.784s161.152-196.48 161.152-438.784c0-242.368-72.128-438.848-161.152-438.848z\" fill=\"#231815\" p-id=\"10646\"></path><path d=\"M512 414.848c243.264 0 368.384 70.784 374.848 96.512-6.464 26.944-131.584 97.792-374.848 97.792-243.328 0-368.384-70.784-374.912-96.512C143.616 485.696 268.672 414.848 512 414.848m0-64C269.632 350.848 73.152 422.976 73.152 512S269.632 673.152 512 673.152c242.304 0 438.784-72.128 438.784-161.152S754.304 350.848 512 350.848z\" fill=\"#231815\" p-id=\"10647\"></path></svg>",
     "links": [
       {
+        "title": "Spaceship",
+        "url": "https://www.spaceship.com/zh",
+        "desc": "域名注册服务",
+        "icon": null
+      },
+      {
         "title": "digitalplat",
         "url": "https://dash.domain.digitalplat.org",
         "desc": "免费域名 365 天有效期免费续费",
@@ -427,12 +433,6 @@ const NAV_DATA = [
         "title": "ClouDNS",
         "url": "https://www.cloudns.net",
         "desc": "免费DNS托管服务",
-        "icon": null
-      },
-      {
-        "title": "Spaceship",
-        "url": "https://www.spaceship.com/zh",
-        "desc": "域名注册服务",
         "icon": null
       }
     ]
@@ -448,15 +448,15 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "电子课本",
-        "url": "http://www.dzkbw.com/books/rjb/yuwen",
-        "desc": "人教版语文电子课本",
+        "title": "PDF24水印",
+        "url": "https://tools.pdf24.org/zh/add-watermark",
+        "desc": "PDF文件添加水印",
         "icon": null
       },
       {
-        "title": "提示精灵",
-        "url": "https://www.promptgenius.site",
-        "desc": "AI提示词工具",
+        "title": "电子课本",
+        "url": "http://www.dzkbw.com/books/rjb/yuwen",
+        "desc": "人教版语文电子课本",
         "icon": null
       },
       {
@@ -466,9 +466,9 @@ const NAV_DATA = [
         "icon": null
       },
       {
-        "title": "PDF24水印",
-        "url": "https://tools.pdf24.org/zh/add-watermark",
-        "desc": "PDF文件添加水印",
+        "title": "提示精灵",
+        "url": "https://www.promptgenius.site",
+        "desc": "AI提示词工具",
         "icon": null
       }
     ]
