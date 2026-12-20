@@ -628,29 +628,6 @@ function tickUptime() {
   $('#uptime').textContent = `已稳定运行 ${d} 天 ${h} 时 ${m} 分 ${s} 秒`;
 }
 
-const FALLBACK_QUOTES = [
-  '生活总会给你答案，但不会马上把一切都告诉你。',
-  '保持热爱，奔赴山海。',
-  '日拱一卒，功不唐捐。',
-  '把每一天当作最好的一天来过。',
-  '所有的努力，都不会被辜负。',
-  '慢慢来，比较快。',
-];
-function loadQuote() {
-  if (!$('#dailyQuote')) return;
-  const dayIdx = Math.floor((Date.now() + 8 * 3600000) / 86400000) % FALLBACK_QUOTES.length;
-
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 3000);
-  fetch('https://v.api.aa1.cn/api/yiyan/index.php', { signal: ctl.signal })
-    .then((r) => (r.ok ? r.text() : Promise.reject(new Error('bad'))))
-    .then((t) => {
-      const quote = t.replace(/<[^>]*>/g, '').trim();
-      $('#dailyQuote').textContent = quote || FALLBACK_QUOTES[dayIdx];
-    })
-    .catch(() => { $('#dailyQuote').textContent = FALLBACK_QUOTES[dayIdx]; })
-    .finally(() => clearTimeout(timer));
-}
 
 function loadWallpaper() {
   if (navigator.connection && navigator.connection.saveData) return; // 省流量模式：保留渐变底色，不加载壁纸
@@ -689,8 +666,98 @@ $('#searchKbd').textContent = /Mac|iPhone|iPad|iPod/.test(navigator.platform || 
 renderAll(true);
 tickUptime();
 setInterval(tickUptime, 1000);
-loadQuote();
 loadWallpaper();
+
+// 标题粒子碎裂重组：window.bannerTitleMorph('open' | 'closed')
+(function () {
+  var banner = document.querySelector('.banner');
+  var h1 = document.querySelector('.banner h1.site-title');
+  if (!banner || !h1 || !SITE_CONFIG.titleAlt) { window.bannerTitleMorph = function () {}; return; }
+
+  var cv = document.createElement('canvas');
+  cv.className = 'title-fx';
+  cv.setAttribute('aria-hidden', 'true');
+  banner.appendChild(cv);
+  var ctx = cv.getContext('2d');
+
+  var TEXT = { closed: SITE_CONFIG.title, open: SITE_CONFIG.titleAlt };
+  var LANG = { closed: 'zh-CN', open: 'en' };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var DUR = 1500;
+  var shown = 'closed', want = 'closed', busy = false;
+
+  function samplePoints(text, left, cy, font, spacing) {
+    var w = 560, h = 140, c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var g = c.getContext('2d', { willReadFrequently: true });
+    g.font = font; g.textAlign = 'left'; g.textBaseline = 'middle';
+    if ('letterSpacing' in g) g.letterSpacing = spacing;   // 旧 Safari 不支持，只会略窄几像素
+    g.fillText(text, 0, h / 2);
+    var d = g.getImageData(0, 0, w, h).data, out = [];
+    for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2)
+      if (d[(y * w + x) * 4 + 3] > 110) out.push([x + left, y - h / 2 + cy]);
+    return out;
+  }
+  function eo(t) { return 1 - Math.pow(1 - t, 3); }
+  function eio(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function clamp(v) { return Math.min(1, Math.max(0, v)); }
+
+  function setText(state) { h1.textContent = TEXT[state]; h1.lang = LANG[state]; }
+
+  function morph(from, to, done) {
+    var r = banner.getBoundingClientRect(), hr = h1.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cs = getComputedStyle(h1), font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var cx = hr.left - r.left + hr.width / 2, cy = hr.top - r.top + hr.height / 2;
+    var left = hr.left - r.left;   // 标题左边缘，两段文字都从这里起笔
+    var key = function (p) { return p[0] + (Math.random() - 0.5) * 28; };
+    var A = samplePoints(TEXT[from], left, cy, font, cs.letterSpacing).sort(function (a, b) { return key(a) - key(b); });
+    var B = samplePoints(TEXT[to], left, cy, font, cs.letterSpacing).sort(function (a, b) { return key(a) - key(b); });
+    var n = Math.max(A.length, B.length), ps = [];
+    if (!n) { setText(to); done(); return; }
+    for (var i = 0; i < n; i++) {
+      var a = A[Math.floor(i * A.length / n)], b = B[Math.floor(i * B.length / n)];
+      var ang = Math.atan2(a[1] - cy, a[0] - cx) + (Math.random() - 0.5) * 1.6;
+      var dist = 30 + Math.random() * 95;
+      ps.push({ ax: a[0], ay: a[1], bx: b[0], by: b[1],
+        sx: a[0] + Math.cos(ang) * dist, sy: a[1] + Math.sin(ang) * dist - 10,
+        d: Math.random() * 0.22, s: 1.5 + Math.random() * 1.8, o: 0.75 + Math.random() * 0.25 });
+    }
+    h1.style.transition = 'none'; h1.style.opacity = '0';
+    cv.style.transition = 'none'; cv.style.opacity = '1';
+    var t0 = performance.now();
+    (function frame(now) {
+      var t = clamp((now - t0) / DUR);
+      ctx.clearRect(0, 0, r.width, r.height);
+      ctx.fillStyle = '#fff';
+      for (var j = 0; j < ps.length; j++) {
+        var p = ps[j], u = clamp((t - p.d) / (1 - p.d)), x, y, k;
+        if (u < 0.32) { k = eo(u / 0.32); x = p.ax + (p.sx - p.ax) * k; y = p.ay + (p.sy - p.ay) * k; }
+        else { k = eio((u - 0.32) / 0.68); x = p.sx + (p.bx - p.sx) * k; y = p.sy + (p.by - p.sy) * k; }
+        ctx.globalAlpha = p.o;
+        ctx.fillRect(x - p.s / 2, y - p.s / 2, p.s, p.s);
+      }
+      if (t < 1) { requestAnimationFrame(frame); return; }
+      setText(to);
+      void h1.offsetWidth;
+      h1.style.transition = 'opacity 0.2s'; h1.style.opacity = '1';
+      cv.style.transition = 'opacity 0.2s'; cv.style.opacity = '0';
+      setTimeout(function () { ctx.clearRect(0, 0, r.width, r.height); }, 220);
+      done();
+    })(t0);
+  }
+
+  function run() {
+    if (shown === want) return;
+    busy = true;
+    var from = shown, to = want;
+    if (reduce.matches || !banner.offsetParent) { setText(to); shown = to; busy = false; run(); return; }
+    morph(from, to, function () { shown = to; busy = false; run(); });
+  }
+  window.bannerTitleMorph = function (state) { want = state; if (!busy) run(); };
+})();
 
 // 顶部副标题点击展开搜索（笔画边框动画在 style.css）
 (function () {
@@ -708,6 +775,7 @@ loadWallpaper();
     banner.classList.remove('search-closing');
     banner.classList.add('search-open');
     wrap.inert = false;
+    if (window.bannerTitleMorph) window.bannerTitleMorph('open');
     if (focusLater) setTimeout(function () { input.focus(); }, 350);
   }
   function closeSearch() {
@@ -715,6 +783,7 @@ loadWallpaper();
     banner.classList.remove('search-open');
     banner.classList.add('search-closing'); // 笔画反向收回：底色先淡出，边框线往回收
     wrap.inert = true;
+    if (window.bannerTitleMorph) window.bannerTitleMorph('closed');
     clearTimeout(closeTimer);
     var ms = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
     closeTimer = setTimeout(function () { banner.classList.remove('search-closing'); }, ms);
