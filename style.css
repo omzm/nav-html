@@ -379,6 +379,11 @@ html[data-theme="dark"] .banner.search-open .search-wrap input { background: rgb
 html[data-theme="light"] .banner .search-draw path { stroke: rgba(255,255,255,0.95); }
 .banner.search-open .search-draw path { animation: draw-border 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
 @keyframes draw-border { to { stroke-dashoffset: 0; } }
+.banner.search-closing .search-wrap { opacity: 1; pointer-events: none; }
+.banner.search-closing .search-wrap input { opacity: 0; background: transparent !important; transition: opacity 0.25s ease, background-color 0.3s ease !important; }
+.banner.search-closing .search-draw path { animation: undraw-border 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes undraw-border { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+.banner.search-closing .banner-sub { opacity: 0; pointer-events: none; }
 .banner .search-wrap input { opacity: 0; transition: opacity 0.3s ease 0.25s; }
 .banner.search-open .search-wrap input { opacity: 1; }
 .banner .search-wrap input::placeholder { color: #6b7280 !important; }

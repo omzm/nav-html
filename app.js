@@ -702,14 +702,22 @@ loadWallpaper();
 
   wrap.inert = true; // 收起时不可聚焦、不可 Tab
 
+  var closeTimer = null;
   function openSearch(focusLater) {
+    clearTimeout(closeTimer);
+    banner.classList.remove('search-closing');
     banner.classList.add('search-open');
     wrap.inert = false;
     if (focusLater) setTimeout(function () { input.focus(); }, 350);
   }
   function closeSearch() {
+    if (!banner.classList.contains('search-open')) return;
     banner.classList.remove('search-open');
+    banner.classList.add('search-closing'); // 笔画反向收回：底色先淡出，边框线往回收
     wrap.inert = true;
+    clearTimeout(closeTimer);
+    var ms = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
+    closeTimer = setTimeout(function () { banner.classList.remove('search-closing'); }, ms);
   }
   window.openBannerSearch = openSearch;
   window.closeBannerSearch = closeSearch;
