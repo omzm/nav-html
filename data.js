@@ -480,7 +480,7 @@ const SECRET_DATA = "IABZFRoWHllBWZLh65zc+p7z7JPa01lXWRIYFBVZQVlHCA0cWw9GJ1lKTEN
 const SITE_CONFIG = {
   title: "收藏夹",
   startDate: "2026-02-16T00:00:00+08:00",
-  version: "1.1.0",
+  version: "1.2.0",
   email: "anchen770@gmail.com",
 
   wallpaper: "/wallpaper",
@@ -488,6 +488,7 @@ const SITE_CONFIG = {
 };
 
 const CHANGELOG = [
+  { version: "1.2.0", date: "2026-12-21", items: ["顶部换新：山峦场景背景（雪顶、云雾、松树，浅色清晨、暗黑星空弯月）作兜底，必应壁纸照常盖在上面", "标题移到左下，新增副标题；点副标题边框线笔画式展开搜索框", "每日一句移除", "修复 Ctrl/⌘ K 聚焦隐形搜索框、悬浮描述残留、侧边栏与更新日志弹层无障碍、手机长按系统菜单"] },
   { version: "1.1.0", date: "2026-12-20", items: ["卡片悬停/长按弹出浮层显示完整描述", "新增更新日志悬浮球", "悬浮球默认缩小，点击放大、0.5 秒缩回，滑到底部停在页脚上边线", "性能优化：侧边栏去毛玻璃、图标预连接、静态文件缓存一天、省流量模式不加载壁纸", "刘海屏与横屏安全区适配", "深色模式图标加浅底、搜索快捷键标签压暗", "搜索无结果提示带关键词", "无 JavaScript 时显示提示"] },
 ];
 

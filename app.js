@@ -251,6 +251,7 @@ function renderFiles(query) {
 }
 
 function renderContent(query, animate = false) {
+  hideTip();
   $('#sections').classList.toggle('no-anim', !animate);
   if (viewMode === 'files') renderFiles(query); else renderSections(query);
   mountToggle();
@@ -355,6 +356,7 @@ searchInput.addEventListener('input', () => {
     cancelRender();
     resetSearchUI();
     searchInput.blur();
+    if (window.closeBannerSearch) window.closeBannerSearch();
     unlock();
     return;
   }
@@ -362,6 +364,7 @@ searchInput.addEventListener('input', () => {
     cancelRender();
     resetSearchUI();
     searchInput.blur();
+    if (window.closeBannerSearch) window.closeBannerSearch();
     lock();
     return;
   }
@@ -385,13 +388,14 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('#sidebar').classList.contains('open')) { closeSidebar(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    searchInput.focus();
+    if (window.openBannerSearch) window.openBannerSearch(false); // 先展开（同步解除 inert）
+    searchInput.focus({ preventScroll: true });
     searchInput.select();
   }
 });
 
 let sidebarOpener = null;
-const sidebarBackground = () => [$('.main'), $('#themeToggle'), $('#backTop')].filter(Boolean);
+const sidebarBackground = () => [$('.main'), $('#themeToggle'), $('#backTop'), $('#changelogBtn')].filter(Boolean);
 function setSidebarBackgroundInert(on) {
   for (const el of sidebarBackground()) {
     el.inert = on;
@@ -524,20 +528,39 @@ function fabWake(btn) {
   clearTimeout(fabTimers.get(btn));
   fabTimers.set(btn, setTimeout(() => btn.classList.remove('fab-open'), 500));
 }
+const canHover = window.matchMedia('(hover: hover)');
 fabs.forEach((b) => {
   b.addEventListener('pointerdown', () => fabWake(b));
-  b.addEventListener('mouseenter', () => fabWake(b));
+  b.addEventListener('mouseenter', () => {           // 仅真鼠标：悬停期间保持放大
+    if (!canHover.matches) return;                   // 触屏模拟的 mouseenter 不处理，避免一直不缩回
+    clearTimeout(fabTimers.get(b));
+    b.classList.add('fab-open');
+  });
+  b.addEventListener('mouseleave', () => { if (canHover.matches) fabWake(b); }); // 离开后 0.5s 缩回
 });
 
 // 更新日志弹层
 const logModal = $('#logModal');
+const logBackground = () => [$('.main'), $('#sidebar'), fabTheme, fabTop, fabLog];
+let logOpener = null;
 function openLog() {
   $('#logBody').innerHTML = CHANGELOG.map((c) =>
     `<div class="log-item"><span class="log-ver">v${esc(c.version)}</span><span class="log-date">${esc(c.date)}</span><ul>${c.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`
   ).join('');
+  logOpener = document.activeElement;
   logModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  logBackground().forEach((el) => { el.inert = true; });
+  $('#logClose').focus({ preventScroll: true });
 }
-function closeLog() { logModal.hidden = true; }
+function closeLog() {
+  if (logModal.hidden) return;
+  logModal.hidden = true;
+  document.body.style.overflow = '';
+  logBackground().forEach((el) => { el.inert = false; });   // 先解除 inert 再还焦点
+  if (logOpener && logOpener.isConnected) logOpener.focus({ preventScroll: true });
+  logOpener = null;
+}
 fabLog.addEventListener('click', openLog);
 $('#logClose').addEventListener('click', closeLog);
 logModal.querySelector('.log-backdrop').addEventListener('click', closeLog);
@@ -547,9 +570,12 @@ window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLog(); 
 const descTip = $('#descTip');
 let tipTimer = null;
 let longPressFired = false;
+let tipCard = null;
 function showTip(card) {
+  if (card === tipCard && !descTip.hidden) return;   // 同一张卡片内移动不重建
   const desc = card.dataset.tipDesc;
-  if (!desc) return;
+  if (!desc) { hideTip(); return; }                  // 无描述：隐藏旧浮层
+  tipCard = card;
   descTip.innerHTML = `<div class="tip-title"></div><div class="tip-desc"></div>`;
   descTip.querySelector('.tip-title').textContent = card.dataset.tipTitle;
   descTip.querySelector('.tip-desc').textContent = desc;
@@ -563,7 +589,7 @@ function showTip(card) {
   descTip.style.left = `${left}px`;
   descTip.style.top = `${top}px`;
 }
-function hideTip() { descTip.hidden = true; }
+function hideTip() { descTip.hidden = true; tipCard = null; }
 document.addEventListener('mouseover', (e) => {
   if (!window.matchMedia('(hover: hover)').matches) return;
   const card = e.target.closest('.card');
@@ -577,10 +603,20 @@ document.addEventListener('touchstart', (e) => {
   tipTimer = setTimeout(() => { longPressFired = true; showTip(card); }, 450);
 }, { passive: true });
 document.addEventListener('touchend', () => { clearTimeout(tipTimer); if (longPressFired) setTimeout(hideTip, 1600); }, { passive: true });
+document.addEventListener('contextmenu', (e) => {
+  if (longPressFired && e.target.closest('.card')) e.preventDefault();
+});
 document.addEventListener('touchmove', () => { clearTimeout(tipTimer); hideTip(); }, { passive: true });
 document.addEventListener('click', (e) => {
   if (longPressFired && e.target.closest('.card')) { e.preventDefault(); e.stopPropagation(); longPressFired = false; }
 }, true);
+document.addEventListener('focusin', (e) => {
+  const card = e.target.closest && e.target.closest('.card');
+  if (card && e.target.matches(':focus-visible')) showTip(card);
+});
+document.addEventListener('focusout', (e) => {
+  if (e.target.closest && e.target.closest('.card')) hideTip();
+});
 window.addEventListener('scroll', hideTip, { passive: true });
 
 function tickUptime() {
@@ -601,6 +637,7 @@ const FALLBACK_QUOTES = [
   '慢慢来，比较快。',
 ];
 function loadQuote() {
+  if (!$('#dailyQuote')) return;
   const dayIdx = Math.floor((Date.now() + 8 * 3600000) / 86400000) % FALLBACK_QUOTES.length;
 
   const ctl = new AbortController();
@@ -654,3 +691,48 @@ tickUptime();
 setInterval(tickUptime, 1000);
 loadQuote();
 loadWallpaper();
+
+// 顶部副标题点击展开搜索（笔画边框动画在 style.css）
+(function () {
+  var banner = document.querySelector('.banner');
+  var sub = document.querySelector('.banner-sub');
+  var wrap = document.querySelector('.banner .search-wrap');
+  var input = document.getElementById('searchInput');
+  if (!banner || !sub || !wrap || !input) return;
+
+  wrap.inert = true; // 收起时不可聚焦、不可 Tab
+
+  function openSearch(focusLater) {
+    banner.classList.add('search-open');
+    wrap.inert = false;
+    if (focusLater) setTimeout(function () { input.focus(); }, 350);
+  }
+  function closeSearch() {
+    banner.classList.remove('search-open');
+    wrap.inert = true;
+  }
+  window.openBannerSearch = openSearch;
+  window.closeBannerSearch = closeSearch;
+
+  sub.setAttribute('role', 'button');
+  sub.tabIndex = 0;
+  sub.setAttribute('aria-label', '打开搜索');
+  sub.addEventListener('click', function () { openSearch(true); });
+  sub.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSearch(true); }
+  });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      closeSearch();
+      input.blur();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (banner.classList.contains('search-open') && !e.target.closest('.search-wrap') && !e.target.closest('.banner-sub') && !input.value) {
+      closeSearch();
+    }
+  });
+})();
