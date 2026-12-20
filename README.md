@@ -59,6 +59,8 @@
 
 ## 每日壁纸
 
+暗黑模式下不显示必应壁纸，背景为极光。
+
 前端依次尝试：站点自己的 `/wallpaper` → 仓库里的 `wallpaper.jpg` → 渐变底色。
 
 - `/wallpaper` 由 `worker/index.js`（Cloudflare Worker）提供：请求必应的每日壁纸接口，取 1920×1080 原图并原样返回

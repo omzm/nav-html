@@ -463,6 +463,7 @@ onMedia(window.matchMedia('(min-width: 1024px)'), (e) => { if (e.matches) closeS
 $('#themeToggle').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
+  loadWallpaper();
   try { localStorage.setItem('theme', next); } catch {  }
 });
 
@@ -470,6 +471,7 @@ onMedia(window.matchMedia('(prefers-color-scheme: dark)'), (e) => {
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch {  }
   if (!saved) document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+  loadWallpaper();
 });
 
 const ring = $('#ringFg');
@@ -629,8 +631,12 @@ function tickUptime() {
 }
 
 
+let wallpaperStarted = false;
 function loadWallpaper() {
+  if (wallpaperStarted) return;
+  if (document.documentElement.dataset.theme === 'dark') return;     // 暗黑下壁纸被隐藏，不下载
   if (navigator.connection && navigator.connection.saveData) return; // 省流量模式：保留渐变底色，不加载壁纸
+  wallpaperStarted = true;
   const bg = $('#bannerBg');
 
   const sources = [SITE_CONFIG.wallpaper, SITE_CONFIG.wallpaperFallback].filter(Boolean);
