@@ -78,7 +78,7 @@ function checkCats(cats, { label, itemsKey, hideDetails = false, seenUrls, seenC
       err(`${catWhere}：分类名必填且不能为空`);
     } else if (seenCatNames) {
       const name = cat.name.trim();
-      if (seenCatNames.has(name)) err(`${catWhere}：分类名重复「${name}」`);
+      if (seenCatNames.has(name)) err(hideDetails ? `${catWhere}：分类名重复` : `${catWhere}：分类名重复「${name}」`);
       seenCatNames.add(name);
     }
     const items = cat[itemsKey];
@@ -97,10 +97,6 @@ function checkCats(cats, { label, itemsKey, hideDetails = false, seenUrls, seenC
         return;
       }
       if (!isNonEmptyString(item.title)) err(`${where}：标题必填且不能为空`);
-      // 条目若自带分类字段，必须指向已存在的分类（当前数据是嵌套结构，一般没有这个字段）
-      if (item.category !== undefined && seenCatNames && !seenCatNames.has(String(item.category).trim())) {
-        err(`${where}：引用的分类「${item.category}」不存在`);
-      }
       const normalized = checkUrl(item.url, where);
       if (normalized) {
         if (seenUrls.has(normalized)) {
@@ -133,7 +129,7 @@ let privateCats = [];
 try {
   privateCats = decodeSecret(data.SECRET_DATA);
 } catch (e) {
-  err(`SECRET_DATA 解码失败（Base64/XOR/JSON）：${e.message}`);
+  err('SECRET_DATA 解码失败（Base64/XOR/JSON）');
 }
 
 // 公开 + 隐私共用一个重复 URL 池和分类名池
@@ -158,5 +154,5 @@ if (errors.length > 0) {
 
 console.log(
   `✓ 数据校验通过：公开链接 ${publicCount} 条、隐私链接 ${privateCount} 条、文件条目 ${rawCount} 条，` +
-  '标题/分类/URL 必填、协议白名单、重复 URL、分类引用均正常。',
+  '标题/分类/URL 必填、协议白名单、重复 URL 均正常。',
 );

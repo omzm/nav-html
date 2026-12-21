@@ -131,6 +131,11 @@ function updateActive() {
   for (const s of document.querySelectorAll('#sections .cat-section')) {
     if (s.getBoundingClientRect().top <= 120) idx = Number(s.id.slice(4)); else break;
   }
+  // 页面到底时最后几个分类滚不到顶部，直接高亮最后一个
+  if (window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    const last = [...document.querySelectorAll('#sections .cat-section')].pop();
+    if (last) idx = Number(last.id.slice(4));
+  }
   setActive(idx);
 }
 
@@ -271,7 +276,9 @@ toggleEl.innerHTML = `
   <button class="view-btn active" data-view="default" aria-pressed="true">${LIST_ICON}默认</button>
   <button class="view-btn" data-view="files" aria-pressed="false">${FOLDER_ICON}文件</button>`;
 toggleEl.querySelectorAll('.view-btn').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.view !== viewMode) setView(b.dataset.view);
+  if (b.dataset.view === viewMode) return;
+  setView(b.dataset.view);
+  b.focus({ preventScroll: true }); // 切换视图会重新挂载按钮，焦点要还回来
 }));
 
 const viewBar = document.createElement('div');
@@ -379,8 +386,6 @@ searchInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && searchInput.value.trim()) {
     if (renderTimer) flushRender();
     document.querySelector('#sections .card')?.click();
-  } else if (e.key === 'Escape' && searchInput.value) {
-    clearSearch();
   }
 });
 $('#exitPrivate').addEventListener('click', lock);
@@ -388,6 +393,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('#sidebar').classList.contains('open')) { closeSidebar(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
+    if (!$('#logModal').hidden || $('#sidebar').classList.contains('open')) return;
+    if (window.scrollY > $('#pageHeader').offsetHeight / 2) window.scrollTo({ top: 0, behavior: scrollBehavior() });
     if (window.openBannerSearch) window.openBannerSearch(false); // 先展开（同步解除 inert）
     searchInput.focus({ preventScroll: true });
     searchInput.select();
@@ -399,10 +406,8 @@ const sidebarBackground = () => [$('.main'), $('#themeToggle'), $('#backTop'), $
 function setSidebarBackgroundInert(on) {
   for (const el of sidebarBackground()) {
     el.inert = on;
-    if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
   }
   document.querySelectorAll('[data-open-sidebar]').forEach((b) => {
-    b.setAttribute('aria-controls', 'sidebar');
     b.setAttribute('aria-expanded', on ? 'true' : 'false');
   });
 }
@@ -460,9 +465,17 @@ $('#sidebarClose').addEventListener('click', closeSidebar);
 $('#overlay').addEventListener('click', closeSidebar);
 onMedia(window.matchMedia('(min-width: 1024px)'), (e) => { if (e.matches) closeSidebar(); });
 
+// 浏览器地址栏颜色跟随页面主题（而不只是系统设置）
+function syncThemeColor() {
+  const color = document.documentElement.dataset.theme === 'dark' ? '#070b1a' : '#f9fafb';
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = color; });
+}
+syncThemeColor();
+
 $('#themeToggle').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
+  syncThemeColor();
   loadWallpaper();
   try { localStorage.setItem('theme', next); } catch {  }
 });
@@ -471,6 +484,7 @@ onMedia(window.matchMedia('(prefers-color-scheme: dark)'), (e) => {
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch {  }
   if (!saved) document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+  syncThemeColor();
   loadWallpaper();
 });
 
@@ -492,9 +506,9 @@ function refreshScrollUI() {
   // 悬浮球最低停在页脚上边线：页脚进入视口后把两球整体上推，不压页脚文字
   const footerTop = footerEl.getBoundingClientRect().top;
   const lift = Math.max(0, innerHeight - footerTop);
-  fabTheme.style.transform = lift ? `translateY(${-lift}px)` : '';
-  fabTop.style.transform = lift ? `translateY(${-lift}px)` : '';
-  fabLog.style.transform = lift ? `translateY(${-lift}px)` : '';
+  fabTheme.style.translate = lift ? `0 ${-lift}px` : '';
+  fabTop.style.translate = lift ? `0 ${-lift}px` : '';
+  fabLog.style.translate = lift ? `0 ${-lift}px` : '';
   mobileBar.classList.toggle('show', y > pageHeader.offsetHeight);
   updateActive();
 }
@@ -520,6 +534,7 @@ window.addEventListener('scroll', () => {
     requestAnimationFrame(ringLoop);
   }
 }, { passive: true });
+window.addEventListener('resize', refreshScrollUI);
 $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
 
 // 悬浮球默认缩小，点哪个放大哪个，0.5 秒后自动缩回
@@ -571,12 +586,14 @@ window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLog(); 
 // 卡片完整描述浮层：桌面悬停、手机长按
 const descTip = $('#descTip');
 let tipTimer = null;
+let tipHideTimer = null;
 let longPressFired = false;
 let tipCard = null;
 function showTip(card) {
   if (card === tipCard && !descTip.hidden) return;   // 同一张卡片内移动不重建
   const desc = card.dataset.tipDesc;
   if (!desc) { hideTip(); return; }                  // 无描述：隐藏旧浮层
+  clearTimeout(tipHideTimer);
   tipCard = card;
   descTip.innerHTML = `<div class="tip-title"></div><div class="tip-desc"></div>`;
   descTip.querySelector('.tip-title').textContent = card.dataset.tipTitle;
@@ -604,7 +621,8 @@ document.addEventListener('touchstart', (e) => {
   clearTimeout(tipTimer);
   tipTimer = setTimeout(() => { longPressFired = true; showTip(card); }, 450);
 }, { passive: true });
-document.addEventListener('touchend', () => { clearTimeout(tipTimer); if (longPressFired) setTimeout(hideTip, 1600); }, { passive: true });
+document.addEventListener('touchend', () => { clearTimeout(tipTimer); if (longPressFired) tipHideTimer = setTimeout(hideTip, 1600); }, { passive: true });
+document.addEventListener('touchcancel', () => clearTimeout(tipTimer), { passive: true });
 document.addEventListener('contextmenu', (e) => {
   if (longPressFired && e.target.closest('.card')) e.preventDefault();
 });
@@ -652,7 +670,7 @@ function loadWallpaper() {
       if (ok) { bg.style.backgroundImage = `url("${sources[i]}")`; bg.classList.add('loaded'); }
       else tryNext(i + 1);
     };
-    const timer = setTimeout(() => finish(false), 4000);
+    const timer = setTimeout(() => finish(false), 10000);
     img.onload = () => finish(true);
     img.onerror = () => finish(false);
     img.src = sources[i];
@@ -782,7 +800,7 @@ loadWallpaper();
     banner.classList.add('search-open');
     wrap.inert = false;
     if (window.bannerTitleMorph) window.bannerTitleMorph('open');
-    if (focusLater) setTimeout(function () { input.focus(); }, 350);
+    if (focusLater) input.focus({ preventScroll: true }); // 必须在点击事件里同步聚焦，iOS 才弹键盘
   }
   function closeSearch() {
     if (!banner.classList.contains('search-open')) return;
@@ -806,9 +824,9 @@ loadWallpaper();
   });
 
   input.addEventListener('keydown', function (e) {
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Escape') {
-      input.value = '';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
+      if (input.value) clearSearch();
       closeSearch();
       input.blur();
     }

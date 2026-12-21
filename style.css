@@ -151,18 +151,14 @@ html[data-theme="dark"] .banner .pine { fill: #0a1424; }
 
   .banner-inner { min-height: 224px; }
   }
-.search-wrap { position: relative; width: 100%; max-width: 500px; }
 .search-wrap input {
   width: 100%; padding: 10px 44px 10px 45px;
   border: 0; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.95);
   color: #333333; font-size: 15px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-  transition: background-color 0.3s, box-shadow 0.3s;
 }
 .search-wrap input::placeholder { color: #6b7280; }
 .search-wrap input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-.search-wrap input:focus { outline: none; background: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.15), 0 0 0 2px rgba(255,255,255,0.55); }
+.search-wrap input:focus { outline: none; }
 .search-icon { position: absolute; left: 15px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: #666666; pointer-events: none; }
 .search-clear { position: absolute; right: 6px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: #666666; padding: 2px; }
 .search-clear svg { width: 16px; height: 16px; }
@@ -197,7 +193,6 @@ html[data-theme="dark"] .search-kbd { background: rgba(255,255,255,0.12); border
 .cat-head-icon svg { width: 16px; height: 16px; stroke-width: 2.2; }
 .cat-head-icon .emoji { font-size: 15px; }
 .cat-head h2 { font-size: 15px; font-weight: 700; color: var(--text-2); }
-.cat-head p { font-size: 12px; color: var(--text-3); }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 @media (min-width: 1280px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1536px) { .grid { grid-template-columns: repeat(4, 1fr); } }
@@ -263,7 +258,7 @@ html[data-theme="dark"] .card-icon.file-icon { background: var(--bg); }
   box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   display: flex; align-items: center; justify-content: center;
   scale: 0.92; opacity: 0.75;
-  transition: transform 0.25s, background-color 0.25s, scale 0.25s, opacity 0.25s;
+  transition: transform 0.25s, translate 0.25s, background-color 0.25s, scale 0.25s, opacity 0.25s;
 }
 .fab.fab-open { scale: 1; opacity: 1; }
 .fab:active { transform: scale(0.9); }
@@ -334,7 +329,7 @@ html[data-theme="dark"] .toast { background: rgba(18, 18, 18, 0.92); border: 1px
 .view-bar:empty { display: none; }
 .stat-icon { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
 
-/* v1.2.0 顶部：左下标题/副标题、笔画展开搜索 */
+/* 顶部：左下标题/副标题、笔画展开搜索 */
 .banner-inner { align-items: flex-start !important; justify-content: flex-end !important; padding: 26px 24px 32px !important; }
 .banner h1.site-title { position: relative; z-index: 2; margin: 0; font-size: clamp(34px, 9.5vw, 48px); transform: translateY(-3px); font-weight: 700; line-height: 1.15; letter-spacing: 0.03em; color: #ffffff; text-shadow: 0 1px 12px rgba(0,0,0,0.45); }
 .banner .banner-sub { position: relative; z-index: 2; margin: 10px 0 0; font-size: clamp(13px, 3.6vw, 16px); font-weight: 400; color: rgba(255,255,255,0.88); text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
@@ -348,11 +343,9 @@ html[data-theme="dark"] .toast { background: rgba(18, 18, 18, 0.92); border: 1px
 .banner.search-open .search-wrap { opacity: 1; pointer-events: auto; }
 .banner .search-wrap input { background: transparent !important; box-shadow: none !important; transition: background-color 0.4s ease 0.55s, opacity 0.3s ease 0.45s !important; }
 .banner.search-open .search-wrap input { background: rgba(255,255,255,0.95) !important; color: #333333 !important; }
-html[data-theme="dark"] .banner.search-open .search-wrap input { background: rgba(255,255,255,0.95) !important; color: #333333 !important; }
 .banner .search-wrap input:focus { background: #ffffff !important; box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important; }
 .banner .search-draw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .banner .search-draw path { fill: none; stroke: rgba(255,255,255,0.95); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
-html[data-theme="light"] .banner .search-draw path { stroke: rgba(255,255,255,0.95); }
 .banner.search-open .search-draw path { animation: draw-border 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
 @keyframes draw-border { to { stroke-dashoffset: 0; } }
 .banner.search-closing .search-wrap { opacity: 1; pointer-events: none; }
@@ -360,7 +353,7 @@ html[data-theme="light"] .banner .search-draw path { stroke: rgba(255,255,255,0.
 .banner.search-closing .search-draw path { animation: undraw-border 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
 @keyframes undraw-border { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
 .banner.search-closing .banner-sub { opacity: 0; pointer-events: none; }
-.banner .search-wrap input { opacity: 0; transition: opacity 0.3s ease 0.25s; }
+.banner .search-wrap input { opacity: 0; }
 .banner.search-open .search-wrap input { opacity: 1; }
 .banner .search-wrap input::placeholder { color: #6b7280 !important; }
 .banner .search-icon, .banner .search-clear { color: #666666 !important; z-index: 2; }
