@@ -149,6 +149,9 @@ function setEmpty(visible, query) {
   $('.empty-title').textContent = q ? `没有找到「${q}」相关的结果` : '没有找到匹配的结果';
 }
 
+// 卡片只生成一次，搜索和切换视图时复用（图标不用重新创建）
+const cardCache = new WeakMap();
+
 // 两种视图共用的分类渲染：只有数据来源、匹配字段和卡片内容不同
 function renderList(query, { cats, itemsKey, text, card, fallbackIcon, unit, withId }) {
   const wrap = $('#sections');
@@ -168,7 +171,10 @@ function renderList(query, { cats, itemsKey, text, card, fallbackIcon, unit, wit
         <div><h2>${esc(cat.name)}</h2></div>
       </div>
       <div class="grid"></div>`;
-    sec.querySelector('.grid').append(...items.map(card));
+    sec.querySelector('.grid').append(...items.map((item) => {
+      if (!cardCache.has(item)) cardCache.set(item, card(item));
+      return cardCache.get(item);
+    }));
     wrap.appendChild(sec);
   });
   setEmpty(visible, query);
