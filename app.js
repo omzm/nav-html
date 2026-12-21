@@ -152,6 +152,9 @@ function setEmpty(visible, query) {
 // 卡片只生成一次，搜索和切换视图时复用（图标不用重新创建）
 const cardCache = new WeakMap();
 
+// 搜索用的网址：去掉协议和 www，避免搜 http、www 时全部命中
+const bareUrl = (url) => String(url).replace(/^https?:\/\/(www\.)?/i, '');
+
 // 两种视图共用的分类渲染：只有数据来源、匹配字段和卡片内容不同
 function renderList(query, { cats, itemsKey, text, card, fallbackIcon, unit, withId }) {
   const wrap = $('#sections');
@@ -159,7 +162,7 @@ function renderList(query, { cats, itemsKey, text, card, fallbackIcon, unit, wit
   const q = (query || '').trim().toLowerCase();
   let visible = 0;
   cats.forEach((cat, i) => {
-    const items = q ? cat[itemsKey].filter((item) => text(item).toLowerCase().includes(q)) : cat[itemsKey];
+    const items = q ? cat[itemsKey].filter((item) => `${text(item)}\n${cat.name}\n${bareUrl(item.url)}`.toLowerCase().includes(q)) : cat[itemsKey];
     if (!items.length) return;
     visible += items.length;
     const sec = document.createElement('section');
