@@ -60,8 +60,9 @@
 
     <header id="pageHeader" class="banner">
       <svg class="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle class="sun-halo" cx="628" cy="96" r="86"/>
-          <circle class="sun" cx="628" cy="96" r="40"/>
+          <defs><radialGradient id="haloA"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".3" stop-color="#ffab66" stop-opacity=".5"/><stop offset=".65" stop-color="#ff9d6e" stop-opacity=".16"/><stop offset="1" stop-color="#ff9d6e" stop-opacity="0"/></radialGradient><radialGradient id="coreA"><stop offset=".55" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffa94d"/></radialGradient></defs>
+          <circle class="sun-halo" cx="590" cy="222" r="180" fill="url(#haloA)"/>
+          <circle class="sun" cx="590" cy="222" r="40" fill="url(#coreA)"/>
           <ellipse class="cloud" cx="150" cy="104" rx="86" ry="17"/>
           <ellipse class="cloud" cx="205" cy="92" rx="54" ry="14"/>
           <ellipse class="cloud" cx="470" cy="140" rx="70" ry="13"/>
@@ -78,6 +79,17 @@
           <path class="pine" d="M700 450 l11 -38 l11 38 Z M693 437 l18 -33 l18 33 Z"/>
           <path class="pine" d="M742 450 l8 -28 l8 28 Z"/>
         </svg>
+      <svg class="scene scene-wide" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><radialGradient id="haloB"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".3" stop-color="#ffab66" stop-opacity=".5"/><stop offset=".65" stop-color="#ff9d6e" stop-opacity=".16"/><stop offset="1" stop-color="#ff9d6e" stop-opacity="0"/></radialGradient><radialGradient id="coreB"><stop offset=".55" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffa94d"/></radialGradient></defs>
+          <circle class="sun-halo" cx="1180" cy="156" r="150" fill="url(#haloB)"/><circle class="sun" cx="1180" cy="156" r="28" fill="url(#coreB)"/>
+<ellipse class="cloud" cx="520" cy="66" rx="70" ry="12"/><ellipse class="cloud" cx="565" cy="56" rx="42" ry="11"/><ellipse class="cloud" cx="940" cy="92" rx="58" ry="10"/>
+<path class="r1" d="M0 300 L0 208 L170 138 L320 196 L500 108 L680 200 L860 130 L1040 204 L1300 126 L1460 190 L1600 150 L1600 300 Z"/><path class="snow" d="M500 108 L530 130 L515 126 L500 135 L485 126 L470 130 Z"/><path class="snow" d="M1300 126 L1330 148 L1315 144 L1300 153 L1285 144 L1270 148 Z"/>
+<ellipse class="mist" cx="800" cy="204" rx="860" ry="13"/>
+<path class="r2" d="M0 300 L0 236 L200 184 L380 238 L620 160 L820 240 L1080 176 L1240 236 L1440 182 L1600 232 L1600 300 Z"/><path class="snow" d="M620 160 L650 182 L635 178 L620 187 L605 178 L590 182 Z"/>
+<ellipse class="mist" cx="800" cy="246" rx="870" ry="11"/>
+<path class="r3" d="M0 300 L0 268 L260 222 L480 270 L760 226 L960 272 L1220 220 L1420 266 L1600 236 L1600 300 Z"/><path class="r4" d="M0 300 L0 282 L300 254 L620 284 L940 258 L1260 286 L1480 250 L1600 272 L1600 300 Z"/>
+<path class="pine" d="M250 300 l9 -32 l9 32 Z M264 300 l13 -44 l13 44 Z M286 300 l8 -28 l8 28 Z M1330 300 l10 -36 l10 36 Z M1346 300 l14 -48 l14 48 Z M1370 300 l9 -30 l9 30 Z "/>
+      </svg>
       <div class="banner-bg" id="bannerBg"></div>
       <div class="banner-inner">
         <div class="banner-menu-row only-mobile">
