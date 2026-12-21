@@ -149,49 +149,62 @@ function setEmpty(visible, query) {
   $('.empty-title').textContent = q ? `没有找到「${q}」相关的结果` : '没有找到匹配的结果';
 }
 
-function renderSections(query) {
+// 两种视图共用的分类渲染：只有数据来源、匹配字段和卡片内容不同
+function renderList(query, { cats, itemsKey, text, card, fallbackIcon, unit, withId }) {
   const wrap = $('#sections');
   wrap.innerHTML = '';
   const q = (query || '').trim().toLowerCase();
   let visible = 0;
-  currentCats().forEach((cat, i) => {
-    const links = q
-      ? cat.links.filter((l) => `${l.title} ${l.desc || ''}`.toLowerCase().includes(q))
-      : cat.links;
-    if (!links.length) return;
-    visible += links.length;
+  cats.forEach((cat, i) => {
+    const items = q ? cat[itemsKey].filter((item) => text(item).toLowerCase().includes(q)) : cat[itemsKey];
+    if (!items.length) return;
+    visible += items.length;
     const sec = document.createElement('section');
     sec.className = 'cat-section';
-    sec.id = `cat-${i}`;
+    if (withId) sec.id = `cat-${i}`;
     sec.innerHTML = `
       <div class="cat-head">
-        <div class="cat-head-icon">${iconHtml(cat.icon) || GLOBE_ICON}</div>
+        <div class="cat-head-icon">${iconHtml(cat.icon) || fallbackIcon}</div>
         <div><h2>${esc(cat.name)}</h2></div>
       </div>
       <div class="grid"></div>`;
-    const grid = sec.querySelector('.grid');
-    for (const link of links) {
-      const a = document.createElement('a');
-      a.className = 'card';
-      a.href = link.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.dataset.tipTitle = link.title;
-      a.dataset.tipDesc = link.desc || '';
-      a.innerHTML = `
-        <div class="card-row">
-          <div class="card-icon">${cardIconHtml(link)}</div>
-          <div class="card-body">
-            <div class="card-title-row"><span class="card-title">${esc(link.title)}</span>${EXT_ICON}</div>
-            <p class="card-desc">${esc(link.desc || '')}</p>
-          </div>
-        </div>`;
-      grid.appendChild(a);
-    }
+    sec.querySelector('.grid').append(...items.map(card));
     wrap.appendChild(sec);
   });
   setEmpty(visible, query);
-  announceResults(visible, q, '链接');
+  announceResults(visible, q, unit);
+}
+
+function makeCard(item, iconBox, actionIcon, extra = '') {
+  const a = document.createElement('a');
+  a.className = 'card';
+  a.href = item.url;
+  a.dataset.tipTitle = item.title;
+  a.dataset.tipDesc = item.desc || '';
+  a.innerHTML = `
+    <div class="card-row">
+      ${iconBox}
+      <div class="card-body">
+        <div class="card-title-row"><span class="card-title">${esc(item.title)}</span>${actionIcon}</div>
+        <p class="card-desc">${esc(item.desc || '')}</p>
+        ${extra}
+      </div>
+    </div>`;
+  return a;
+}
+
+function linkCard(link) {
+  const a = makeCard(link, `<div class="card-icon">${cardIconHtml(link)}</div>`, EXT_ICON);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+function fileCard(f) {
+  const author = f.author ? `<p class="card-author">${esc(f.author)}</p>` : '';
+  const a = makeCard(f, `<div class="card-icon file-icon">${FILE_ICON}</div>`, COPY_ICON, author);
+  a.addEventListener('click', (e) => { e.preventDefault(); copyLink(f.url, f.title); });
+  return a;
 }
 
 async function copyLink(url, title) {
@@ -213,52 +226,14 @@ async function copyLink(url, title) {
   else toast('复制失败，请长按卡片复制链接', 'warn');
 }
 
-function renderFiles(query) {
-  const wrap = $('#sections');
-  wrap.innerHTML = '';
-  const q = (query || '').trim().toLowerCase();
-  let visible = 0;
-  RAW_FILE_CATS.forEach((cat) => {
-    const files = q ? cat.files.filter((f) => `${f.title} ${f.desc || ''} ${f.author || ''}`.toLowerCase().includes(q)) : cat.files;
-    if (!files.length) return;
-    visible += files.length;
-    const sec = document.createElement('section');
-    sec.className = 'cat-section';
-    sec.innerHTML = `
-      <div class="cat-head">
-        <div class="cat-head-icon">${iconHtml(cat.icon) || FILE_ICON}</div>
-        <div><h2>${esc(cat.name)}</h2></div>
-      </div>
-      <div class="grid"></div>`;
-    const grid = sec.querySelector('.grid');
-    for (const f of files) {
-      const a = document.createElement('a');
-      a.className = 'card';
-      a.href = f.url;
-      a.dataset.tipTitle = f.title;
-      a.dataset.tipDesc = f.desc || '';
-      a.addEventListener('click', (e) => { e.preventDefault(); copyLink(f.url, f.title); });
-      a.innerHTML = `
-        <div class="card-row">
-          <div class="card-icon file-icon">${FILE_ICON}</div>
-          <div class="card-body">
-            <div class="card-title-row"><span class="card-title">${esc(f.title)}</span>${COPY_ICON}</div>
-            <p class="card-desc">${esc(f.desc || '')}</p>
-            ${f.author ? `<p class="card-author">${esc(f.author)}</p>` : ''}
-          </div>
-        </div>`;
-      grid.appendChild(a);
-    }
-    wrap.appendChild(sec);
-  });
-  setEmpty(visible, query);
-  announceResults(visible, q, '文件');
-}
-
 function renderContent(query, animate = false) {
   hideTip();
   $('#sections').classList.toggle('no-anim', !animate);
-  if (viewMode === 'files') renderFiles(query); else renderSections(query);
+  if (viewMode === 'files') {
+    renderList(query, { cats: RAW_FILE_CATS, itemsKey: 'files', text: (f) => `${f.title} ${f.desc || ''} ${f.author || ''}`, card: fileCard, fallbackIcon: FILE_ICON, unit: '文件' });
+  } else {
+    renderList(query, { cats: currentCats(), itemsKey: 'links', text: (l) => `${l.title} ${l.desc || ''}`, card: linkCard, fallbackIcon: GLOBE_ICON, unit: '链接', withId: true });
+  }
   mountToggle();
   requestAnimationFrame(refreshScrollUI);
 }
@@ -513,26 +488,12 @@ function refreshScrollUI() {
   updateActive();
 }
 
-let ringRunning = false;
-let ringLastY = -1;
-let ringStill = 0;
-function ringLoop() {
-  refreshScrollUI();
-  const y = window.scrollY;
-  if (y === ringLastY) {
-    if (++ringStill > 8) { ringRunning = false; return; }
-  } else {
-    ringStill = 0;
-    ringLastY = y;
-  }
-  requestAnimationFrame(ringLoop);
-}
+// 滚动时每帧最多刷新一次
+let scrollQueued = false;
 window.addEventListener('scroll', () => {
-  if (!ringRunning) {
-    ringRunning = true;
-    ringStill = 0;
-    requestAnimationFrame(ringLoop);
-  }
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => { scrollQueued = false; refreshScrollUI(); });
 }, { passive: true });
 window.addEventListener('resize', refreshScrollUI);
 $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));

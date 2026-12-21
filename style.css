@@ -145,22 +145,45 @@ html[data-theme="dark"] .banner .pine { fill: #0a1424; }
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.42));
 }
-.banner-inner { position: relative; display: flex; flex-direction: column; min-height: 280px; }
+.banner-inner {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  min-height: 280px; padding: 26px 24px 32px;
+}
 .banner-menu-row { position: absolute; top: 16px; right: 16px; width: auto; z-index: 3; }
 @media (max-width: 1023.5px) {
 
   .banner-inner { min-height: 224px; }
   }
+.banner h1.site-title { position: relative; z-index: 2; font-size: clamp(34px, 9.5vw, 48px); transform: translateY(-3px); font-weight: 700; line-height: 1.15; letter-spacing: 0.03em; color: #ffffff; text-shadow: 0 1px 12px rgba(0,0,0,0.45); }
+.banner-sub { position: relative; z-index: 2; margin-top: 10px; font-size: clamp(13px, 3.6vw, 16px); color: rgba(255,255,255,0.88); text-shadow: 0 1px 8px rgba(0,0,0,0.5); cursor: pointer; transition: opacity 0.25s ease; }
+.banner-sub:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.sub-search-icon { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; }
+
+/* 搜索框三种状态：默认收起 / .search-open 展开 / .search-closing 收回（规则顺序有意义） */
+.search-wrap { position: absolute; left: 24px; right: 24px; bottom: 20px; z-index: 4; opacity: 0; pointer-events: none; }
 .search-wrap input {
   width: 100%; padding: 10px 44px 10px 45px;
   border: 0; border-radius: 999px;
-  color: #333333; font-size: 15px;
+  background: transparent; color: #333333; font-size: 15px;
+  opacity: 0; transition: background-color 0.4s ease 0.55s, opacity 0.3s ease 0.45s;
 }
+.search-draw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.search-draw path { fill: none; stroke: rgba(255,255,255,0.95); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.search-open .banner-sub, .search-closing .banner-sub { opacity: 0; pointer-events: none; }
+.search-open .search-wrap { opacity: 1; pointer-events: auto; }
+.banner.search-open .search-wrap input { background: rgba(255,255,255,0.95); opacity: 1; }
+.banner .search-wrap input:focus { background: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+.search-open .search-draw path { animation: draw-border 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.search-closing .search-wrap { opacity: 1; }
+.banner.search-closing .search-wrap input { background: transparent; opacity: 0; transition: opacity 0.25s ease, background-color 0.3s ease; }
+.search-closing .search-draw path { animation: undraw-border 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes draw-border { to { stroke-dashoffset: 0; } }
+@keyframes undraw-border { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
 .search-wrap input::placeholder { color: #6b7280; }
 .search-wrap input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .search-wrap input:focus { outline: none; }
-.search-icon { position: absolute; left: 15px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: #666666; pointer-events: none; }
-.search-clear { position: absolute; right: 6px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: #666666; padding: 2px; }
+.search-icon { position: absolute; left: 15px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: #666666; pointer-events: none; z-index: 2; }
+.search-clear { position: absolute; right: 6px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: #666666; padding: 2px; z-index: 2; }
 .search-clear svg { width: 16px; height: 16px; }
 .search-kbd {
   position: absolute; right: 12px; top: 50%; translate: 0 -50%;
@@ -206,6 +229,7 @@ html[data-theme="dark"] .search-kbd { background: rgba(255,255,255,0.12); border
 }
 @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border-strong); } }
 .card:active { transform: scale(0.97); }
+.card { -webkit-touch-callout: none; }
 .card-row { position: relative; display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 
 .card-icon {
@@ -260,7 +284,7 @@ html[data-theme="dark"] .card-icon.file-icon { background: var(--bg); }
   scale: 0.92; opacity: 0.75;
   transition: transform 0.25s, translate 0.25s, background-color 0.25s, scale 0.25s, opacity 0.25s;
 }
-.fab.fab-open { scale: 1; opacity: 1; }
+.fab.fab-open, .fab:focus-visible { scale: 1; opacity: 1; }
 .fab:active { transform: scale(0.9); }
 .fab-log { bottom: calc(130px + env(safe-area-inset-bottom)); }
 .fab-log svg { width: 22px; height: 22px; color: var(--text-2); }
@@ -329,38 +353,6 @@ html[data-theme="dark"] .toast { background: rgba(18, 18, 18, 0.92); border: 1px
 .view-bar:empty { display: none; }
 .stat-icon { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
 
-/* 顶部：左下标题/副标题、笔画展开搜索 */
-.banner-inner { align-items: flex-start !important; justify-content: flex-end !important; padding: 26px 24px 32px !important; }
-.banner h1.site-title { position: relative; z-index: 2; margin: 0; font-size: clamp(34px, 9.5vw, 48px); transform: translateY(-3px); font-weight: 700; line-height: 1.15; letter-spacing: 0.03em; color: #ffffff; text-shadow: 0 1px 12px rgba(0,0,0,0.45); }
-.banner .banner-sub { position: relative; z-index: 2; margin: 10px 0 0; font-size: clamp(13px, 3.6vw, 16px); font-weight: 400; color: rgba(255,255,255,0.88); text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
-
-.banner .banner-sub { cursor: pointer; transition: opacity 0.25s ease; }
-.banner.search-open .banner-sub { opacity: 0; pointer-events: none; }
-.banner .search-wrap {
-  position: absolute; left: 24px; right: 24px; width: auto; max-width: none; bottom: 20px; z-index: 4; margin: 0;
-  opacity: 0; pointer-events: none;
-}
-.banner.search-open .search-wrap { opacity: 1; pointer-events: auto; }
-.banner .search-wrap input { background: transparent !important; box-shadow: none !important; transition: background-color 0.4s ease 0.55s, opacity 0.3s ease 0.45s !important; }
-.banner.search-open .search-wrap input { background: rgba(255,255,255,0.95) !important; color: #333333 !important; }
-.banner .search-wrap input:focus { background: #ffffff !important; box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important; }
-.banner .search-draw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.banner .search-draw path { fill: none; stroke: rgba(255,255,255,0.95); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
-.banner.search-open .search-draw path { animation: draw-border 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
-@keyframes draw-border { to { stroke-dashoffset: 0; } }
-.banner.search-closing .search-wrap { opacity: 1; pointer-events: none; }
-.banner.search-closing .search-wrap input { opacity: 0; background: transparent !important; transition: opacity 0.25s ease, background-color 0.3s ease !important; }
-.banner.search-closing .search-draw path { animation: undraw-border 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
-@keyframes undraw-border { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
-.banner.search-closing .banner-sub { opacity: 0; pointer-events: none; }
-.banner .search-wrap input { opacity: 0; }
-.banner.search-open .search-wrap input { opacity: 1; }
-.banner .search-wrap input::placeholder { color: #6b7280 !important; }
-.banner .search-icon, .banner .search-clear { color: #666666 !important; z-index: 2; }
-.banner .sub-search-icon { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; }
-.banner .banner-sub:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
-.card { -webkit-touch-callout: none; }
-.fab:focus-visible { scale: 1; opacity: 1; }
 .banner .title-fx {
   position: absolute; inset: 0; width: 100%; height: 100%;
   z-index: 3; pointer-events: none; opacity: 0;
