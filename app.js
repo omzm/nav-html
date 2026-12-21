@@ -677,16 +677,21 @@ loadWallpaper();
   var DUR = 1500;
   var shown = 'closed', want = 'closed', busy = false;
 
-  function samplePoints(text, left, cy, font, spacing) {
+  function samplePoints(text, left, baseY, font, spacing) {
     var w = 560, h = 140, c = document.createElement('canvas');
     c.width = w; c.height = h;
     var g = c.getContext('2d', { willReadFrequently: true });
-    g.font = font; g.textAlign = 'left'; g.textBaseline = 'middle';
-    if ('letterSpacing' in g) g.letterSpacing = spacing;   // 旧 Safari 不支持，只会略窄几像素
-    g.fillText(text, 0, h / 2);
+    g.font = font; g.textAlign = 'left'; g.textBaseline = 'alphabetic';   // 按基线对齐，和页面上的真实文字一致
+    if ('letterSpacing' in g) {
+      g.letterSpacing = spacing;
+      g.fillText(text, 0, 100);
+    } else {   // 部分浏览器（如 Safari）的 canvas 不支持字距：逐字绘制补上，否则结尾会横向错开
+      var gap = parseFloat(spacing) || 0, px = 0;
+      Array.from(text).forEach(function (ch) { g.fillText(ch, px, 100); px += g.measureText(ch).width + gap; });
+    }
     var d = g.getImageData(0, 0, w, h).data, out = [];
     for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2)
-      if (d[(y * w + x) * 4 + 3] > 110) out.push([x + left, y - h / 2 + cy]);
+      if (d[(y * w + x) * 4 + 3] > 110) out.push([x + left, y - 100 + baseY]);
     return out;
   }
   function eo(t) { return 1 - Math.pow(1 - t, 3); }
@@ -694,6 +699,17 @@ loadWallpaper();
   function clamp(v) { return Math.min(1, Math.max(0, v)); }
 
   function setText(state) { h1.textContent = TEXT[state]; h1.lang = LANG[state]; }
+
+  // 量出页面排版里这段文字的基线位置（零尺寸行内块的底边就落在基线上）
+  function baselineOf(state) {
+    setText(state);
+    var mark = document.createElement('span');
+    mark.style.cssText = 'display:inline-block;width:0;height:0';
+    h1.appendChild(mark);
+    var y = mark.getBoundingClientRect().bottom;
+    mark.remove();
+    return y;
+  }
 
   function morph(from, to, done) {
     var r = banner.getBoundingClientRect(), hr = h1.getBoundingClientRect();
@@ -703,9 +719,10 @@ loadWallpaper();
     var cs = getComputedStyle(h1), font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     var cx = hr.left - r.left + hr.width / 2, cy = hr.top - r.top + hr.height / 2;
     var left = hr.left - r.left;   // 标题左边缘，两段文字都从这里起笔
+    var baseB = baselineOf(to) - r.top, baseA = baselineOf(from) - r.top;   // 最后量 from，标题文字保持原样
     var key = function (p) { return p[0] + (Math.random() - 0.5) * 28; };
-    var A = samplePoints(TEXT[from], left, cy, font, cs.letterSpacing).sort(function (a, b) { return key(a) - key(b); });
-    var B = samplePoints(TEXT[to], left, cy, font, cs.letterSpacing).sort(function (a, b) { return key(a) - key(b); });
+    var A = samplePoints(TEXT[from], left, baseA, font, cs.letterSpacing).sort(function (a, b) { return key(a) - key(b); });
+    var B = samplePoints(TEXT[to], left, baseB, font, cs.letterSpacing).sort(function (a, b) { return key(a) - key(b); });
     var n = Math.max(A.length, B.length), ps = [];
     if (!n) { setText(to); done(); return; }
     for (var i = 0; i < n; i++) {
