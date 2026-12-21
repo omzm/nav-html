@@ -691,7 +691,7 @@ loadWallpaper();
     }
     var d = g.getImageData(0, 0, w, h).data, out = [];
     for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2)
-      if (d[(y * w + x) * 4 + 3] > 110) out.push([x + left, y - 100 + baseY]);
+      if (d[(y * w + x) * 4 + 3] > 110) out.push([x + left + 1, y + 1 - 100 + baseY]);   // +1：取 2×2 采样格的中心，否则整体偏左上 1px
     return out;
   }
   function eo(t) { return 1 - Math.pow(1 - t, 3); }
@@ -744,13 +744,14 @@ loadWallpaper();
         var p = ps[j], u = clamp((t - p.d) / (1 - p.d)), x, y, k;
         if (u < 0.32) { k = eo(u / 0.32); x = p.ax + (p.sx - p.ax) * k; y = p.ay + (p.sy - p.ay) * k; }
         else { k = eio((u - 0.32) / 0.68); x = p.sx + (p.bx - p.sx) * k; y = p.sy + (p.by - p.sy) * k; }
-        ctx.globalAlpha = p.o;
-        ctx.fillRect(x - p.s / 2, y - p.s / 2, p.s, p.s);
+        var end = clamp((u - 0.7) / 0.3), size = p.s + (2 - p.s) * end;   // 收尾时收成 2px 实心格，轮廓与文字一致
+        ctx.globalAlpha = p.o + (1 - p.o) * end;
+        ctx.fillRect(x - size / 2, y - size / 2, size, size);
       }
       if (t < 1) { requestAnimationFrame(frame); return; }
       setText(to);
       void h1.offsetWidth;
-      h1.style.transition = 'opacity 0.2s'; h1.style.opacity = '1';
+      h1.style.opacity = '1';   // 文字立即完整显示，只让上层粒子淡出，避免交叉淡化时变暗一下
       cv.style.transition = 'opacity 0.2s'; cv.style.opacity = '0';
       setTimeout(function () { ctx.clearRect(0, 0, r.width, r.height); }, 220);
       done();
