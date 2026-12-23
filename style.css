@@ -310,11 +310,10 @@ html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0
 .desc-tip {
   position: fixed; z-index: 55; max-width: min(320px, calc(100vw - 24px));
   padding: 10px 12px; border-radius: 10px;
-  background: rgba(17, 24, 39, 0.94); color: #f9fafb;
-  font-size: 13px; line-height: 1.55; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  font-size: 13px; line-height: 1.55; box-shadow: 0 10px 25px rgba(0,0,0,0.12);
   pointer-events: none; animation: fade-in 0.15s ease both;
 }
-html[data-theme="dark"] .desc-tip { background: var(--surface); border: 1px solid var(--border); }
 .desc-tip .tip-title { font-weight: 600; margin-bottom: 2px; }
 .log-modal { position: fixed; inset: 0; z-index: 65; }
 .log-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
