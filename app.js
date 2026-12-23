@@ -451,7 +451,7 @@ onMedia(window.matchMedia('(min-width: 1024px)'), (e) => { if (e.matches) closeS
 
 // 浏览器地址栏颜色跟随页面主题（而不只是系统设置）
 function syncThemeColor() {
-  const color = document.documentElement.dataset.theme === 'dark' ? '#070b1a' : '#f9fafb';
+  const color = document.documentElement.dataset.theme === 'dark' ? '#070b1a' : '#f5f7fa';
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = color; });
 }
 syncThemeColor();

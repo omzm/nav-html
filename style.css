@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --bg: #f9fafb;
+  --bg: #f5f7fa;
   --surface: #ffffff;
   --surface-soft: rgba(255, 255, 255, 0.8);
   --surface-95: rgba(255, 255, 255, 0.95);
-  --head-bg: #f9fafb;
+  --head-bg: #f5f7fa;
   --border: #e5e7eb;
   --border-strong: #d1d5db;
   --text: #111827;
