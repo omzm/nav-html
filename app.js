@@ -25,7 +25,7 @@ function isEmojiIcon(s) {
 }
 function domainOf(url) { try { return new URL(url).hostname; } catch { return ''; } }
 function onMedia(mq, fn) {
-  if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn);
+  mq.addEventListener('change', fn);
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function scrollBehavior() { return reducedMotion.matches ? 'auto' : 'smooth'; }
@@ -343,20 +343,13 @@ searchInput.addEventListener('input', () => {
   $('#searchClear').hidden = !v;
   $('#searchKbd').style.display = v ? 'none' : '';
   const phrase = v.trim();
-  if (phrase === '开门') {
+  const gate = new Map([['开门', unlock], ['关门', lock]]).get(phrase);
+  if (gate) {
     cancelRender();
     resetSearchUI();
     searchInput.blur();
-    if (window.closeBannerSearch) window.closeBannerSearch();
-    unlock();
-    return;
-  }
-  if (phrase === '关门') {
-    cancelRender();
-    resetSearchUI();
-    searchInput.blur();
-    if (window.closeBannerSearch) window.closeBannerSearch();
-    lock();
+    window.closeBannerSearch?.();
+    gate();
     return;
   }
   scheduleRender();
@@ -451,7 +444,7 @@ onMedia(window.matchMedia('(min-width: 1024px)'), (e) => { if (e.matches) closeS
 
 // 浏览器地址栏颜色跟随页面主题（而不只是系统设置）
 function syncThemeColor() {
-  const color = document.documentElement.dataset.theme === 'dark' ? '#070b1a' : '#f5f7fa';
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = color; });
 }
 syncThemeColor();

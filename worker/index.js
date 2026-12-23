@@ -1,6 +1,6 @@
 // Cloudflare Worker（静态资源 + 一个接口）：GET /wallpaper → 必应今日壁纸（1920x1080 原图）
 // 站点文件由 Workers Static Assets 直接提供（见 wrangler.jsonc），只有没匹配到静态文件的请求才会进到这里。
-// 取图结果在 Cloudflare 边缘缓存一小时，浏览器也缓存一小时：必应换图后最迟一小时内同步。
+// 取图结果在 Cloudflare 边缘缓存一小时，浏览器也缓存一小时：两层缓存叠加，必应换图后最迟约两小时内同步。
 // 任何一步失败都返回 502（不缓存），前端会自动退回本地 wallpaper.jpg。
 
 const BING_API = 'https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN';
