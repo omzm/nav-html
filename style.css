@@ -238,6 +238,8 @@ html[data-theme="dark"] .search-kbd { background: rgba(255,255,255,0.12); border
 }
 @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border-strong); } }
 .card:active { transform: scale(0.97); }
+/* 触屏长按只弹描述浮层：禁掉系统的选字和拖起链接 */
+@media (hover: none) { .card { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; } }
 .card-row { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 
 .card-icon {

@@ -188,6 +188,7 @@ function makeCard(item, iconBox, actionIcon, extra = '') {
   const a = document.createElement('a');
   a.className = 'card';
   a.href = item.url;
+  a.draggable = false;
   a.dataset.tipTitle = item.title;
   a.dataset.tipDesc = item.desc || '';
   a.innerHTML = `
@@ -584,8 +585,14 @@ document.addEventListener('touchstart', (e) => {
   clearTimeout(tipTimer);
   tipTimer = setTimeout(() => { longPressFired = true; showTip(card); }, 450);
 }, { passive: true });
-document.addEventListener('touchend', () => { clearTimeout(tipTimer); if (longPressFired) tipHideTimer = setTimeout(hideTip, 1600); }, { passive: true });
-document.addEventListener('touchcancel', () => clearTimeout(tipTimer), { passive: true });
+function endPress() {
+  clearTimeout(tipTimer);
+  clearTimeout(tipHideTimer);
+  if (longPressFired) tipHideTimer = setTimeout(hideTip, 1600);
+}
+// 长按被系统打断时只会触发 touchcancel，同样要收起浮层
+document.addEventListener('touchend', endPress, { passive: true });
+document.addEventListener('touchcancel', endPress, { passive: true });
 document.addEventListener('contextmenu', (e) => {
   if (longPressFired && e.target.closest('.card')) e.preventDefault();
 });
