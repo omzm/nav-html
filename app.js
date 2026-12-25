@@ -71,9 +71,15 @@ function iconHtml(icon) {
   return '';
 }
 
+const LETTER_COLORS = ['#2563eb', '#0891b2', '#059669', '#d97706', '#dc2626', '#7c3aed', '#db2777', '#475569'];
+function letterColor(str) {
+  let h = 0;
+  for (const ch of String(str || '')) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return LETTER_COLORS[h % LETTER_COLORS.length];
+}
 function letterIcon(title) {
   const ch = [...String(title || '').trim()][0] || '?';
-  return `<span class="letter">${esc(ch.toUpperCase())}</span>`;
+  return `<span class="letter" style="--lc:${letterColor(title)}">${esc(ch.toUpperCase())}</span>`;
 }
 
 function cardIconHtml(link) {
@@ -85,13 +91,33 @@ function cardIconHtml(link) {
   const domain = domainOf(link.url);
   if (!domain) return letterIcon(link.title);
   const primary = `https://www.faviconextractor.com/favicon/${encodeURIComponent(domain)}?larger=true`;
-  const fallback = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
-  // 全部链接统一：先走自己的 Worker；没有部署 Worker 或取不到图标时，退回原来的两家，最后字母块
-  return `<img src="/favicon?domain=${encodeURIComponent(domain)}" alt="" loading="lazy" decoding="async" data-fallbacks="${esc(JSON.stringify([primary, fallback]))}">`;
+  // 全部链接统一：先走自己的 Worker；没有部署 Worker 时，退回 faviconextractor，最后字母块。
+  // Google 的 s2 不进这条链：它查不到时会 301 到默认地球图并以 200 返回，浏览器收不到
+  // error 事件，链会卡在地球图上、永远到不了字母块。
+  return `<img src="/favicon?domain=${encodeURIComponent(domain)}" alt="" loading="lazy" decoding="async" data-fallbacks="${esc(JSON.stringify([primary]))}">`;
 }
-$('#sections').addEventListener('error', (e) => {
+
+// 有没有部署自己的 Worker：只在某个图标第一次加载失败时探一次，结果缓存。
+// /favicon?domain= 不带域名时 Worker 返回 400，纯静态托管返回 404，以此区分。
+let workerIconsPromise = null;
+function hasWorkerIcons() {
+  if (!workerIconsPromise) {
+    workerIconsPromise = fetch('/favicon?domain=', { cache: 'no-store' })
+      .then((r) => r.status === 400)
+      .catch(() => false);
+  }
+  return workerIconsPromise;
+}
+
+$('#sections').addEventListener('error', async (e) => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement)) return;
+  // 有 Worker 时它已经在服务端逐家查过（DDG → faviconextractor），404 就是真没有，
+  // 不再去浏览器里逐家试（占位图可能以 200 加载、收不到 error，链会卡住），直接字母块
+  if (await hasWorkerIcons()) {
+    if (img.parentNode) img.parentNode.innerHTML = letterIcon(img.closest('.card')?.dataset.tipTitle);
+    return;
+  }
   let next = '';
   if (img.dataset.fallbacks) {
     let list = [];

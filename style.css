@@ -438,10 +438,11 @@ html[data-theme="dark"] .banner::after { display: none; }
   .card-row { gap: 9px; }
   .card-icon { width: 34px; height: 34px; border-radius: 10px; }
   .card-icon img { width: 24px; height: 24px; }
+  .card-icon .letter { font-size: 17px; }
   .card-title { font-size: 13.5px; }
   .card-desc { font-size: 11.5px; }
 }
 .footer { background: transparent; border-top: 0; padding-top: 28px; }
 .fab { box-shadow: var(--shadow-card); }
 .log-panel { border-radius: 20px; }
-.card-icon .letter { font-size: 17px; font-weight: 700; line-height: 1; color: #4b5563; }
+.card-icon .letter { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit; background: var(--lc, #64748b); color: #fff; font-size: 19px; font-weight: 700; line-height: 1; }

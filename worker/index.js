@@ -33,20 +33,34 @@ async function wallpaper() {
   }
 }
 
-// 网站图标：找不到时返回 404，前端改显示自己的字母块
-async function favicon(domain) {
-  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(domain)) return new Response('bad domain', { status: 400 });
+// 网站图标：服务端逐家查（DuckDuckGo → faviconextractor），只有拿到真图才返回 200，
+// 否则返回 404 让前端直接显示字母块。Google 的 s2 不参与：它查不到时会 301 到一个
+// 默认地球图并以 200 返回，服务端和浏览器都分不清那是占位图还是真图标。
+async function fetchIcon(url) {
   try {
-    const img = await fetch(`https://icons.duckduckgo.com/ip3/${domain}.ico`, {
+    const r = await fetch(url, {
       cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 86400, 404: 3600, '500-599': -1 } },
       signal: AbortSignal.timeout(5000),
     });
-    const type = img.headers.get('content-type') || '';
-    if (!img.ok || !type.startsWith('image/')) return new Response('no icon', { status: 404 });
-    return new Response(img.body, { headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=86400' } });
+    const type = r.headers.get('content-type') || '';
+    if (!r.ok || !type.startsWith('image/')) return null;
+    return { body: r.body, type };
   } catch {
-    return fail('favicon unavailable');
+    return null;
   }
+}
+
+async function favicon(domain) {
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(domain)) return new Response('bad domain', { status: 400 });
+  const sources = [
+    `https://icons.duckduckgo.com/ip3/${domain}.ico`,
+    `https://www.faviconextractor.com/favicon/${encodeURIComponent(domain)}?larger=true`,
+  ];
+  for (const url of sources) {
+    const hit = await fetchIcon(url);
+    if (hit) return new Response(hit.body, { headers: { 'Content-Type': hit.type, 'Cache-Control': 'public, max-age=86400' } });
+  }
+  return new Response('no icon', { status: 404 });
 }
 
 export default {
