@@ -71,6 +71,11 @@ function iconHtml(icon) {
   return '';
 }
 
+function letterIcon(title) {
+  const ch = [...String(title || '').trim()][0] || '?';
+  return `<span class="letter">${esc(ch.toUpperCase())}</span>`;
+}
+
 function cardIconHtml(link) {
   const icon = (link.icon || '').trim();
   if (/^https?:\/\//i.test(icon)) {
@@ -78,20 +83,25 @@ function cardIconHtml(link) {
   }
   if (isEmojiIcon(icon)) return `<span class="emoji">${esc(icon)}</span>`;
   const domain = domainOf(link.url);
-  if (!domain) return GLOBE_ICON;
+  if (!domain) return letterIcon(link.title);
   const primary = `https://www.faviconextractor.com/favicon/${encodeURIComponent(domain)}?larger=true`;
   const fallback = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
-  return `<img src="${esc(primary)}" alt="" loading="lazy" decoding="async" data-fallback="${esc(fallback)}">`;
+  // 全部链接统一：先走自己的 Worker；没有部署 Worker 或取不到图标时，退回原来的两家，最后字母块
+  return `<img src="/favicon?domain=${encodeURIComponent(domain)}" alt="" loading="lazy" decoding="async" data-fallbacks="${esc(JSON.stringify([primary, fallback]))}">`;
 }
 $('#sections').addEventListener('error', (e) => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement)) return;
-  if (img.dataset.fallback) {
-    img.src = img.dataset.fallback;
-    delete img.dataset.fallback;
-  } else if (img.parentNode) {
-    img.parentNode.innerHTML = GLOBE_ICON;
+  let next = '';
+  if (img.dataset.fallbacks) {
+    let list = [];
+    try { list = JSON.parse(img.dataset.fallbacks); } catch { /* 忽略损坏的列表，直接走字母块 */ }
+    next = list.shift() || '';
+    if (list.length) img.dataset.fallbacks = JSON.stringify(list);
+    else delete img.dataset.fallbacks;
   }
+  if (next) img.src = next;
+  else if (img.parentNode) img.parentNode.innerHTML = letterIcon(img.closest('.card')?.dataset.tipTitle);
 }, true);
 
 function renderNav() {

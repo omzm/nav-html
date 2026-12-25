@@ -444,3 +444,4 @@ html[data-theme="dark"] .banner::after { display: none; }
 .footer { background: transparent; border-top: 0; padding-top: 28px; }
 .fab { box-shadow: var(--shadow-card); }
 .log-panel { border-radius: 20px; }
+.card-icon .letter { font-size: 17px; font-weight: 700; line-height: 1; color: #4b5563; }

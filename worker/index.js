@@ -33,10 +33,27 @@ async function wallpaper() {
   }
 }
 
+// 网站图标：找不到时返回 404，前端改显示自己的字母块
+async function favicon(domain) {
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(domain)) return new Response('bad domain', { status: 400 });
+  try {
+    const img = await fetch(`https://icons.duckduckgo.com/ip3/${domain}.ico`, {
+      cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 86400, 404: 3600, '500-599': -1 } },
+      signal: AbortSignal.timeout(5000),
+    });
+    const type = img.headers.get('content-type') || '';
+    if (!img.ok || !type.startsWith('image/')) return new Response('no icon', { status: 404 });
+    return new Response(img.body, { headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=86400' } });
+  } catch {
+    return fail('favicon unavailable');
+  }
+}
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { pathname, searchParams } = new URL(request.url);
     if (pathname === '/wallpaper' && (request.method === 'GET' || request.method === 'HEAD')) return wallpaper();
+    if (pathname === '/favicon' && request.method === 'GET') return favicon(searchParams.get('domain') || '');
     return env.ASSETS.fetch(request); // 其余交给静态资源（含标准 404）
   },
 };
